@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mis alimentos - NutriTrack</title>
+</head>
+
+<body>
+
+<h1>Mis alimentos</h1>
+
+<div th:if="${success}">
+    <p th:text="${success}"></p>
+</div>
+
+<a th:href="@{/foods/new}">
+    + Registrar alimento
+</a>
+
+<table border="1">
+
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Calorías</th>
+            <th>Proteínas</th>
+            <th>Carbohidratos</th>
+            <th>Grasas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr th:each="food : ${foods}">
+
+            <td th:text="${food.name()}"></td>
+            <td th:text="${food.calories()}"></td>
+            <td th:text="${food.protein()}"></td>
+            <td th:text="${food.carbohydrates()}"></td>
+            <td th:text="${food.fats()}"></td>
+
+            <td>
+
+                <a th:href="@{/foods/{id}/edit(id=${food.id()})}">
+                    Editar
+                </a>
+
+                <form th:action="@{/foods/{id}/delete(id=${food.id()})}"
+                      method="post">
+
+                    <button type="submit">
+                        Eliminar
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<a th:href="@{/}">Volver al inicio</a>
+
+</body>
+</html>

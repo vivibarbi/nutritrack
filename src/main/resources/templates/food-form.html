@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NutriTrack - Alimento</title>
+</head>
+
+<body>
+
+<h1 th:text="${formTitle}"></h1>
+
+<form th:action="${formAction}"
+      th:object="${foodRequest}"
+      method="post">
+
+    <div>
+        <label>Nombre:</label>
+        <input type="text" th:field="*{name}">
+        <span th:errors="*{name}"></span>
+    </div>
+
+    <div>
+        <label>Calorías por 100 g:</label>
+        <input type="number" step="0.01"
+               th:field="*{calories}">
+        <span th:errors="*{calories}"></span>
+    </div>
+
+    <div>
+        <label>Proteínas por 100 g:</label>
+        <input type="number" step="0.01"
+               th:field="*{protein}">
+        <span th:errors="*{protein}"></span>
+    </div>
+
+    <div>
+        <label>Carbohidratos por 100 g:</label>
+        <input type="number" step="0.01"
+               th:field="*{carbohydrates}">
+        <span th:errors="*{carbohydrates}"></span>
+    </div>
+
+    <div>
+        <label>Grasas por 100 g:</label>
+        <input type="number" step="0.01"
+               th:field="*{fats}">
+        <span th:errors="*{fats}"></span>
+    </div>
+
+    <button type="submit">Guardar alimento</button>
+
+</form>
+
+<a th:href="@{/foods}">Volver a alimentos</a>
+
+</body>
+</html>
