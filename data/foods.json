@@ -1,0 +1,28 @@
+{
+  "schemaVersion" : 1,
+  "documentType" : "foods",
+  "ownerGoogleId" : "LOCAL_USER",
+  "updatedAt" : "2026-12-25T19:22:02.717602100Z",
+  "data" : [ {
+    "id" : "63cba845-e3fb-4168-9a67-f90bf52ac848",
+    "name" : "Pechuga de pollo",
+    "calories" : 165,
+    "protein" : 31,
+    "carbohydrates" : 0,
+    "fats" : 3.6
+  }, {
+    "id" : "0379112e-7c0f-441a-9972-17841bacb8cd",
+    "name" : "avena",
+    "calories" : 361,
+    "protein" : 12,
+    "carbohydrates" : 60,
+    "fats" : 7
+  }, {
+    "id" : "66f37603-581d-4653-925c-b2d0b5b186a8",
+    "name" : "huevo",
+    "calories" : 150,
+    "protein" : 12,
+    "carbohydrates" : 1.2,
+    "fats" : 11
+  } ]
+}

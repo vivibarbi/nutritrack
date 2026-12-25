@@ -1,0 +1,14 @@
+{
+  "schemaVersion" : 1,
+  "documentType" : "foods",
+  "ownerGoogleId" : "110675660500183021865",
+  "updatedAt" : "2026-12-25T19:35:04.505941600Z",
+  "data" : [ {
+    "id" : "1082a957-45d4-42c9-8022-5125d4c00b8e",
+    "name" : "avena",
+    "calories" : 361,
+    "protein" : 12,
+    "carbohydrates" : 60,
+    "fats" : 7
+  } ]
+}

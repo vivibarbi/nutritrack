@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import com.nutritrack.nutriTrack.model.Food;
 
-@Repository
+//@Repository
 public class InMemoryFoodRepository implements FoodRepository{
     
     private final List<Food> foods = new ArrayList<>();
