@@ -9,7 +9,6 @@ import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
-import com.nutritrack.nutriTrack.auth.AuthenticatedUser;
 import com.nutritrack.nutriTrack.model.MealEntry;
 import com.nutritrack.nutriTrack.service.CurrentUserService;
 import com.nutritrack.nutriTrack.storage.GoogleDriveStorageService;

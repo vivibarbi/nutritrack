@@ -164,6 +164,91 @@
 
         </section>
 
+        <!-- PERFIL NUTRICIONAL -->
+         
+        <section class="nutrition-profile">
+
+            <div class="account-heading">
+                <span class="fc-tag">TUS OBJETIVOS</span>
+                <h1>PERFIL <span>NUTRICIONAL</span></h1>
+                <p>Completa tus datos para calcular tus objetivos diarios.</p>
+            </div>
+
+            <form id="nutritionForm" th:action="@{/profile}"
+                th:object="${profile}" method="post"
+                class="nutrition-form">
+
+                <div class="nutrition-fields">
+
+                    <div class="nutrition-field">
+                        <label>EDAD</label>
+                        <input type="number" th:field="*{age}" min="15" max="100"
+                            placeholder="Ej. 25" required disabled>
+                    </div>
+
+                    <div class="nutrition-field">
+                        <label>SEXO</label>
+                        <select th:field="*{sex}" required disabled>
+                            <option value="">Selecciona</option>
+                            <option value="MALE">Hombre</option>
+                            <option value="FEMALE">Mujer</option>
+                        </select>
+                    </div>
+
+                    <div class="nutrition-field">
+                        <label>PESO (KG)</label>
+                        <input type="number" th:field="*{weight}" step="0.1"
+                            required disabled>
+                    </div>
+
+                    <div class="nutrition-field">
+                        <label>ALTURA (CM)</label>
+                        <input type="number" th:field="*{height}" step="0.1"
+                            required disabled>
+                    </div>
+
+                    <div class="nutrition-field">
+                        <label>ACTIVIDAD FÍSICA</label>
+                        <select th:field="*{activityLevel}" required disabled>
+                            <option value="">Selecciona</option>
+                            <option value="SEDENTARY">Sedentaria</option>
+                            <option value="LIGHT">Ligera</option>
+                            <option value="MODERATE">Moderada</option>
+                            <option value="HIGH">Alta</option>
+                            <option value="VERY_HIGH">Muy alta</option>
+                        </select>
+                    </div>
+
+                    <div class="nutrition-field">
+                        <label>MI OBJETIVO</label>
+                        <select th:field="*{goal}" required disabled>
+                            <option value="">Selecciona</option>
+                            <option value="LOSE_WEIGHT">Perder peso</option>
+                            <option value="MAINTAIN_WEIGHT">Mantener peso</option>
+                            <option value="GAIN_MUSCLE">Ganar masa muscular</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="button" id="editProfileBtn" class="fc-button">
+                    <i class="fas fa-pen"></i>
+                    EDITAR PERFIL
+                </button>
+
+                <button type="submit" id="saveProfileBtn" class="fc-button" style="display:none;">
+                    <i class="fas fa-save"></i>
+                    GUARDAR CAMBIOS
+                </button>
+
+                <button type="button" id="cancelProfileBtn" class="account-logout" style="display:none;">
+                    CANCELAR
+                </button>
+
+            </form>
+
+        </section>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
@@ -175,6 +260,9 @@
             © 2026 NutriTrack. Todos los derechos reservados.
         </small>
     </footer>
+
+
+    <script th:src="@{/js/account.js}"></script>
 
 </body>
 </html>

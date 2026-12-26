@@ -369,3 +369,66 @@
         text-align: center;
     }
 }
+
+/* perfil*/
+
+.nutrition-profile {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 40px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+}
+
+.nutrition-form {
+    margin-top: 35px;
+}
+
+.nutrition-fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.nutrition-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nutrition-field label {
+    color: #aaa;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nutrition-field input,
+.nutrition-field select {
+    width: 100%;
+    padding: 15px;
+    color: white;
+    background: #090909;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+}
+
+.nutrition-field input:focus,
+.nutrition-field select:focus {
+    outline: none;
+    border-color: #e32636;
+}
+
+@media (max-width: 600px) {
+    .nutrition-profile {
+        margin: 35px 15px;
+        padding: 22px;
+    }
+
+    .nutrition-fields {
+        grid-template-columns: 1fr;
+    }
+}
