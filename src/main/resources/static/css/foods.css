@@ -1,0 +1,268 @@
+.foods-hero h1 span {
+    color: var(--red);
+}
+
+/* CONTENEDOR */
+
+.foods-container {
+    background: #101010;
+    color: #fff;
+    padding: 65px 8%;
+    min-height: 450px;
+}
+
+/* ENCABEZADO */
+
+.foods-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.foods-subtitle {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.foods-heading h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.foods-heading h2 span {
+    color: var(--red);
+}
+
+.foods-heading p {
+    color: #999;
+    margin: 0;
+}
+
+/* BOTÓN REGISTRAR */
+
+.foods-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: .3s;
+    white-space: nowrap;
+}
+
+.foods-add-button:hover {
+    background: #a81720;
+    transform: translateY(-2px);
+}
+
+/* MENSAJE DE ÉXITO */
+
+.foods-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(46, 160, 90, .12);
+    border: 1px solid #2e9d5b;
+    color: #6de39a;
+    padding: 15px 20px;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+/* TARJETA DE TABLA */
+
+.foods-table-card {
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.foods-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 25px;
+    border-bottom: 1px solid #333;
+}
+
+.foods-table-header h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 21px;
+    margin: 0;
+}
+
+.foods-table-header span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* TABLA */
+
+.foods-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.foods-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.foods-table thead {
+    background: #242424;
+}
+
+.foods-table th {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 18px 15px;
+    text-align: left;
+}
+
+.foods-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #303030;
+    color: #eee;
+    font-size: 14px;
+}
+
+.foods-table tbody tr {
+    transition: background .2s;
+}
+
+.foods-table tbody tr:hover {
+    background: #252525;
+}
+
+.foods-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.foods-table td small {
+    color: #888;
+    margin-left: 3px;
+}
+
+/* NOMBRE Y CALORÍAS */
+
+.food-name {
+    font-weight: bold;
+    min-width: 150px;
+}
+
+.food-name i {
+    color: var(--red);
+    margin-right: 9px;
+}
+
+.food-calories {
+    color: #ff6969;
+    font-weight: bold;
+}
+
+/* ACCIONES */
+
+.food-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.food-actions form {
+    margin: 0;
+}
+
+.food-edit,
+.food-delete {
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.food-edit {
+    color: #fff;
+    background: #333;
+    text-decoration: none;
+    border: none;
+}
+
+.food-edit:hover {
+    background: #555;
+}
+
+.food-delete {
+    color: #ff6464;
+    background: rgba(220, 35, 45, .12);
+    border: 1px solid #85252b;
+}
+
+.food-delete:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* ESTADO VACÍO */
+
+.foods-empty {
+    text-align: center;
+    padding: 60px 20px !important;
+}
+
+.foods-empty > i {
+    font-size: 42px;
+    color: var(--red);
+    margin-bottom: 15px;
+}
+
+.foods-empty h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+}
+
+.foods-empty p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .foods-container {
+        padding: 45px 5%;
+    }
+
+    .foods-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .foods-heading h2 {
+        font-size: 30px;
+    }
+
+    .foods-add-button {
+        width: 100%;
+    }
+
+    .foods-table-header {
+        padding: 18px;
+    }
+}

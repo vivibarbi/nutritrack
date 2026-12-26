@@ -1,25 +1,136 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <title>NutriTrack</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="NutriTrack: controla tu alimentación y alcanza tus objetivos nutricionales.">
+
+    <title>NutriTrack | Tu progreso, tu nutrición</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS de NutriTrack -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 
 <body>
 
-    <h1>Bienvenido a NutriTrack</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="fc-nav">
+        <a th:href="@{/}" class="fc-logo">
+            NUTRI<span>TRACK</span>
+        </a>
 
-    <p>Tu plataforma personal de nutrición.</p>
-
-    <h2>¡Nuestra aplicación ya funciona!</h2>
-
-    <nav>
-    <a th:href="@{/account}">Cuenta usuario</a>
-    <a th:href="@{/foods}">Alimento</a>
-    <a th:href="@{/about}">Acerca de nosotros</a>
-    <a th:href="@{/contacto}">Contacto</a>
+        <div class="fc-links">
+            <a th:href="@{/}">INICIO</a>
+            <a th:href="@{/account}">MI CUENTA</a>
+            <a th:href="@{/about}">NOSOTROS</a>
+            <a th:href="@{/contacto}">CONTACTO</a>
+        </div>
     </nav>
-</body>
 
+    <!-- PORTADA -->
+    <header class="fc-hero" id="inicio">
+
+    <img th:src="@{/images/slider.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
+
+    <div class="fc-hero-overlay"></div>
+
+    <div class="fc-hero-content">
+        <span class="fc-tag">TU CAMBIO COMIENZA HOY</span>
+
+        <h1>
+            CUIDA TU<br>
+            <span>NUTRICIÓN</span>
+        </h1>
+
+        <p>
+            Conoce tus alimentos, controla tus calorías y macronutrientes
+            y construye hábitos para alcanzar tus objetivos.
+        </p>
+
+        <a th:href="@{/account}" class="fc-button">
+            COMENZAR AHORA
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+</header>
+    <!-- PRESENTACIÓN -->
+    <main>
+        <section class="fc-section">
+            <div class="fc-section-title">
+                <span>BIENVENIDO A NUTRITRACK</span>
+                <h2>CONVIERTE TUS HÁBITOS EN PROGRESO</h2>
+                <p>
+                    Tu espacio personal para organizar tu alimentación
+                    y conocer mejor tus necesidades nutricionales.
+                </p>
+            </div>
+
+            <div class="fc-info-grid">
+
+                <a th:href="@{/foods}" class="fc-info-card">
+                    <i class="fas fa-apple-whole"></i>
+                    <h3>Mis alimentos</h3>
+                    <p>
+                        Consulta y registra alimentos con su información
+                        nutricional.
+                    </p>
+                    <span class="fc-card-link">VER ALIMENTOS <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a th:href="@{/meals}" class="fc-info-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Mis comidas</h3>
+                    <p>
+                        Registra tus comidas y lleva un control de tus
+                        nutrientes diarios.
+                    </p>
+                    <span class="fc-card-link">REGISTRAR COMIDAS <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a th:href="@{/account}" class="fc-info-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Mi perfil</h3>
+                    <p>
+                        Consulta tu cuenta y organiza tus objetivos
+                        nutricionales.
+                    </p>
+                    <span class="fc-card-link">MI CUENTA <i class="fas fa-arrow-right"></i></span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- LLAMADA A LA ACCIÓN -->
+        <section class="fc-cta">
+            <span class="fc-tag">TU PROGRESO EMPIEZA AQUÍ</span>
+            <h2>ALIMENTA TUS OBJETIVOS</h2>
+            <p>
+                Cada elección cuenta. Empieza a llevar un seguimiento
+                de tu alimentación con NutriTrack.
+            </p>
+            <a th:href="@{/account}" class="fc-button">
+                IR A MI CUENTA
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="fc-footer">
+        <h2>NUTRI<span>TRACK</span></h2>
+        <p> · Logra tus metas · </p>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NutriTrack. Todos los derechos reservados.</small>
+    </footer>
+
+</body>
 </html>

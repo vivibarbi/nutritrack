@@ -1,0 +1,371 @@
+.account-container {
+    scroll-margin-top: 20px;
+}
+
+/* ===== CONTENIDO DE CUENTA ===== */
+
+.account-container {
+    min-height: 80vh;
+    padding: 70px 20px;
+    background: #101010;
+    color: #fff;
+}
+
+.account-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.account-heading h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.account-heading h1 span {
+    color: var(--red);
+}
+
+.account-heading p {
+    color: #aaa;
+}
+
+.account-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+.account-profile {
+    text-align: center;
+}
+
+.account-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--red);
+    margin-bottom: 15px;
+}
+
+.account-avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #292929;
+    font-size: 42px;
+    color: var(--red);
+}
+
+.account-profile h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.account-profile p {
+    color: #aaa;
+    margin: 8px 0;
+}
+
+.account-status {
+    display: inline-block;
+    margin-top: 10px;
+    color: #65d68a;
+    font-size: 12px;
+}
+
+.account-status i {
+    font-size: 8px;
+    margin-right: 5px;
+}
+
+.account-divider {
+    height: 1px;
+    background: #383838;
+    margin: 30px 0;
+}
+
+.account-details {
+    display: grid;
+    gap: 20px;
+}
+
+.account-detail {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: #242424;
+    border-radius: 7px;
+}
+
+.account-detail-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220, 35, 45, .15);
+    color: var(--red);
+    border-radius: 7px;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.account-detail small {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.account-detail p {
+    color: #fff;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.account-google-id {
+    font-size: 13px;
+}
+
+.account-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.account-actions form {
+    margin: 0;
+}
+
+.account-logout {
+    padding: 14px 22px;
+    background: transparent;
+    color: #ff5555;
+    border: 1px solid #ff5555;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.account-logout:hover {
+    background: #dc232d;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .account-container {
+        padding: 45px 15px;
+    }
+
+    .account-heading h1 {
+        font-size: 38px;
+    }
+
+    .account-card {
+        padding: 25px 18px;
+    }
+
+    .account-actions {
+        flex-direction: column;
+    }
+
+    .account-actions a,
+    .account-actions form,
+    .account-logout {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.account-container {
+    min-height: 80vh;
+    padding: 70px 20px;
+    background: #101010;
+    color: #fff;
+}
+
+.account-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.account-heading h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.account-heading h1 span {
+    color: var(--red);
+}
+
+.account-heading p {
+    color: #aaa;
+}
+
+.account-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-top: 4px solid var(--red);
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+.account-profile {
+    text-align: center;
+}
+
+.account-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--red);
+    margin-bottom: 15px;
+}
+
+.account-avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #292929;
+    font-size: 42px;
+    color: var(--red);
+}
+
+.account-profile h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.account-profile p {
+    color: #aaa;
+    margin: 8px 0;
+}
+
+.account-status {
+    display: inline-block;
+    margin-top: 10px;
+    color: #65d68a;
+    font-size: 12px;
+}
+
+.account-status i {
+    font-size: 8px;
+    margin-right: 5px;
+}
+
+.account-divider {
+    height: 1px;
+    background: #383838;
+    margin: 30px 0;
+}
+
+.account-details {
+    display: grid;
+    gap: 20px;
+}
+
+.account-detail {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: #242424;
+    border-radius: 7px;
+}
+
+.account-detail-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(220, 35, 45, .15);
+    color: var(--red);
+    border-radius: 7px;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.account-detail small {
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.account-detail p {
+    color: #fff;
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.account-google-id {
+    font-size: 13px;
+}
+
+.account-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.account-logout {
+    padding: 14px 22px;
+    background: transparent;
+    color: #ff5555;
+    border: 1px solid #ff5555;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.account-logout:hover {
+    background: #dc232d;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .account-container {
+        padding: 45px 15px;
+    }
+
+    .account-heading h1 {
+        font-size: 38px;
+    }
+
+    .account-card {
+        padding: 25px 18px;
+    }
+
+    .account-actions {
+        flex-direction: column;
+    }
+
+    .account-actions a,
+    .account-actions form,
+    .account-logout {
+        width: 100%;
+        text-align: center;
+    }
+}

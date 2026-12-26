@@ -1,35 +1,180 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Mi cuenta - NutriTrack</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+
+    <title>Mi cuenta | NutriTrack</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+
+    <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
 </head>
+
 <body>
 
-    <h1>Mi cuenta NutriTrack</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="fc-nav">
+        <a th:href="@{/}" class="fc-logo">
+            NUTRI<span>TRACK</span>
+        </a>
 
-    <p>
-        Nombre:
-        <span th:text="${user.name()}"></span>
-    </p>
+        <div class="fc-links">
+            <a th:href="@{/}">INICIO</a>
+            <a th:href="@{/foods}">ALIMENTOS</a>
+            <a th:href="@{/meals}">COMIDAS</a>
+            <a th:href="@{/about}">NOSOTROS</a>
+            <a th:href="@{/contacto}">CONTACTO</a>
+        </div>
+    </nav>
 
-    <p>
-        Correo:
-        <span th:text="${user.email()}"></span>
-    </p>
+    <!-- PORTADA -->
+    <header class="fc-hero" id="inicio">
 
-    <p>
-        Google ID:
-        <span th:text="${user.googleId()}"></span>
-    </p>
+        <img th:src="@{/images/fitness.jpg}"
+             alt="Nutrición y estilo de vida saludable"
+             class="fc-hero-image">
 
-    <img th:if="${user.picture() != null}" th:src="${user.picture()}" alt="Foto de perfil" width="100">
+        <div class="fc-hero-overlay"></div>
 
-    <a th:href="@{/foods}">Volver a mis alimentos</a>
+        <div class="fc-hero-content">
+            <span class="fc-tag">TU ESPACIO PERSONAL</span>
 
-    <form th:action="@{/logout}" method="post">
-        <button type="submit">Cerrar sesión</button>
-    </form>
+            <h1>
+                BIENVENIDO A<br>
+                <span>MI CUENTA</span>
+            </h1>
+
+            <p>
+                Consulta tu información personal y administra
+                tu experiencia dentro de NutriTrack.
+            </p>
+
+            <a href="#mi-perfil" class="fc-button">
+                VER MI PERFIL
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO DE CUENTA -->
+    <main class="account-container" id="mi-perfil">
+
+        <div class="account-heading">
+            <span class="fc-tag">TU ESPACIO PERSONAL</span>
+            <h1>MI <span>CUENTA</span></h1>
+            <p>Administra tu perfil y consulta tus datos personales.</p>
+        </div>
+
+        <section class="account-card">
+
+            <div class="account-profile">
+
+                <img th:if="${user.picture() != null}"
+                     th:src="${user.picture()}"
+                     alt="Foto de perfil"
+                     class="account-avatar">
+
+                <div th:unless="${user.picture() != null}"
+                     class="account-avatar account-avatar-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <h2 th:text="${user.name()}">Nombre de usuario</h2>
+
+                <p th:text="${user.email()}">
+                    correo@ejemplo.com
+                </p>
+
+                <span class="account-status">
+                    <i class="fas fa-circle"></i>
+                    Cuenta conectada
+                </span>
+
+            </div>
+
+            <div class="account-divider"></div>
+
+            <div class="account-details">
+
+                <div class="account-detail">
+                    <span class="account-detail-icon">
+                        <i class="fas fa-user"></i>
+                    </span>
+
+                    <div>
+                        <small>NOMBRE COMPLETO</small>
+                        <p th:text="${user.name()}"></p>
+                    </div>
+                </div>
+
+                <div class="account-detail">
+                    <span class="account-detail-icon">
+                        <i class="fas fa-envelope"></i>
+                    </span>
+
+                    <div>
+                        <small>CORREO ELECTRÓNICO</small>
+                        <p th:text="${user.email()}"></p>
+                    </div>
+                </div>
+
+                <div class="account-detail">
+                    <span class="account-detail-icon">
+                        <i class="fab fa-google"></i>
+                    </span>
+
+                    <div>
+                        <small>GOOGLE ID</small>
+                        <p class="account-google-id"
+                           th:text="${user.googleId()}"></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="account-actions">
+
+                <a th:href="@{/foods}" class="fc-button">
+                    MIS ALIMENTOS
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="account-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        CERRAR SESIÓN
+                    </button>
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="fc-footer">
+        <h2>NUTRI<span>TRACK</span></h2>
+        <p> · Logra tus metas · </p>
+        <small>
+            CONTACTO: viviana.kitty.nvtr@gmail.com
+            © 2026 NutriTrack. Todos los derechos reservados.
+        </small>
+    </footer>
 
 </body>
 </html>

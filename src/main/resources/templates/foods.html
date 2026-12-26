@@ -1,71 +1,174 @@
 <!DOCTYPE html>
-<html lang="es"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/foods.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
+
     <title>Mis alimentos - NutriTrack</title>
 </head>
 
 <body>
 
-<h1>Mis alimentos</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="fc-nav">
+        <a th:href="@{/}" class="fc-logo">NUTRI<span>TRACK</span></a>
 
-<div th:if="${success}">
-    <p th:text="${success}"></p>
-</div>
+        <div class="fc-nav-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/account}">Mi cuenta</a>
+            <a th:href="@{/meals}">Comidas</a>
+        </div>
+    </nav>
 
-<a th:href="@{/foods/new}">
-    + Registrar alimento
-</a>
+    <!-- PORTADA -->
+    <header class="fc-hero foods-hero">
+        <img th:src="@{/images/food.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
 
-<table border="1">
+        <div class="fc-hero-overlay"></div>
 
-    <thead>
-        <tr>
-            <th>Nombre</th>
-            <th>Calorías</th>
-            <th>Proteínas</th>
-            <th>Carbohidratos</th>
-            <th>Grasas</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
+        <div class="fc-hero-content">
+            <span class="fc-tag">ORGANIZA TU ALIMENTACIÓN</span>
 
-    <tbody>
+            <h1>TUS <span>ALIMENTOS</span></h1>
 
-        <tr th:each="food : ${foods}">
+            <p>
+                Consulta, registra y administra tus alimentos.
+                Lleva el control de sus calorías y macronutrientes.
+            </p>
 
-            <td th:text="${food.name()}"></td>
-            <td th:text="${food.calories()}"></td>
-            <td th:text="${food.protein()}"></td>
-            <td th:text="${food.carbohydrates()}"></td>
-            <td th:text="${food.fats()}"></td>
+            <a th:href="@{/foods/new}" class="fc-button">
+                REGISTRAR ALIMENTO
+                <i class="fas fa-plus"></i>
+            </a>
+        </div>
+    </header>
 
-            <td>
+    <!-- CONTENIDO -->
+    <main class="foods-container">
 
-                <a th:href="@{/foods/{id}/edit(id=${food.id()})}">
-                    Editar
-                </a>
+        <section class="foods-heading">
+            <div>
+                <span class="foods-subtitle">TU BASE DE ALIMENTOS</span>
+                <h2>LISTA DE <span>ALIMENTOS</span></h2>
+                <p>Administra la información nutricional de tus alimentos.</p>
+            </div>
 
-                <form th:action="@{/foods/{id}/delete(id=${food.id()})}"
-                      method="post">
+            <a th:href="@{/foods/new}" class="foods-add-button">
+                <i class="fas fa-plus"></i> Nuevo alimento
+            </a>
+        </section>
 
-                    <button type="submit">
-                        Eliminar
-                    </button>
+        <!-- MENSAJE DE ÉXITO -->
+        <div class="foods-success" th:if="${success}">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${success}"></span>
+        </div>
 
-                </form>
+        <!-- TABLA -->
+        <section class="foods-table-card">
 
-            </td>
+            <div class="foods-table-header">
+                <h3>Mis alimentos registrados</h3>
+                <span th:text="${#lists.size(foods)} + ' alimentos'"></span>
+            </div>
 
-        </tr>
+            <div class="foods-table-wrapper">
+                <table class="foods-table">
 
-    </tbody>
+                    <thead>
+                        <tr>
+                            <th>ALIMENTO</th>
+                            <th>CALORÍAS</th>
+                            <th>PROTEÍNAS</th>
+                            <th>CARBOHIDRATOS</th>
+                            <th>GRASAS</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </thead>
 
-</table>
+                    <tbody>
+                        <tr th:each="food : ${foods}">
 
-<a th:href="@{/}">Volver al inicio</a>
+                            <td class="food-name">
+                                <i class="fas fa-utensils"></i>
+                                <span th:text="${food.name()}"></span>
+                            </td>
+
+                            <td>
+                                <span class="food-calories"
+                                      th:text="${food.calories()}"></span>
+                                <small>kcal</small>
+                            </td>
+
+                            <td>
+                                <span th:text="${food.protein()}"></span>
+                                <small>g</small>
+                            </td>
+
+                            <td>
+                                <span th:text="${food.carbohydrates()}"></span>
+                                <small>g</small>
+                            </td>
+
+                            <td>
+                                <span th:text="${food.fats()}"></span>
+                                <small>g</small>
+                            </td>
+
+                            <td class="food-actions">
+                                <a th:href="@{/foods/{id}/edit(id=${food.id()})}"
+                                   class="food-edit"
+                                   title="Editar">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+
+                                <form th:action="@{/foods/{id}/delete(id=${food.id()})}"
+                                      method="post"
+                                      onsubmit="return confirm('¿Seguro que deseas eliminar este alimento?');">
+
+                                    <button type="submit"
+                                            class="food-delete"
+                                            title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(foods)}">
+                            <td colspan="6" class="foods-empty">
+                                <i class="fas fa-apple-alt"></i>
+                                <h3>Aún no tienes alimentos</h3>
+                                <p>Comienza registrando tu primer alimento.</p>
+                                <a th:href="@{/foods/new}" class="foods-add-button">
+                                    Registrar alimento
+                                </a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="fc-footer">
+        <h2>NUTRI<span>TRACK</span></h2>
+        <p> · Logra tus metas · </p>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NutriTrack. Todos los derechos reservados.</small>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
 
 </body>
 </html>
+```

@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+    --red: #e50914;
+    --red-light: #ff3038;
+    --black: #090909;
+    --background: #101010;
+    --panel: #171717;
+    --panel-light: #202020;
+    --white: #ffffff;
+    --text: #eeeeee;
+    --muted: #aaaaaa;
+    --border: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVEGACIÓN */
+
+.fc-nav {
+    min-height: 76px;
+    padding: 15px 7%;
+    background: rgba(9, 9, 9, 0.97);
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.fc-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+}
+
+.fc-logo span,
+.fc-footer h2 span {
+    color: var(--red);
+}
+
+.fc-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.fc-links a {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.fc-links a:hover {
+    color: var(--red);
+}
+
+/* PORTADA */
+
+.fc-hero {
+    min-height: 620px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background: var(--black);
+}
+
+.fc-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.fc-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(9, 9, 9, 0.95) 0%,
+        rgba(9, 9, 9, 0.75) 50%,
+        rgba(9, 9, 9, 0.25) 100%
+    );
+}
+
+.fc-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.fc-tag {
+    display: inline-block;
+    color: var(--red-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.fc-hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(55px, 8vw, 95px);
+    line-height: 0.98;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 25px;
+}
+
+.fc-hero h1 span {
+    color: var(--red);
+}
+
+.fc-hero p {
+    max-width: 520px;
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+/* BOTONES */
+
+.fc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 15px 25px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: 0.25s;
+}
+
+.fc-button:hover {
+    background: var(--red-light);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* SECCIONES */
+
+.fc-section {
+    padding: 85px 8%;
+    background: var(--background);
+}
+
+.fc-section-title {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 45px;
+}
+
+.fc-section-title span {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.fc-section-title h2 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--white);
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 12px 0;
+}
+
+.fc-section-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* TARJETAS */
+
+.fc-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.fc-info-card {
+    display: block;
+    padding: 35px 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--red);
+    border-radius: 8px;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.fc-info-card:hover {
+    background: var(--panel-light);
+    transform: translateY(-7px);
+}
+
+.fc-info-card > i {
+    font-size: 35px;
+    color: var(--red);
+    margin-bottom: 22px;
+}
+
+.fc-info-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.fc-info-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.fc-card-link {
+    color: var(--red-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* LLAMADA A LA ACCIÓN */
+
+.fc-cta {
+    text-align: center;
+    padding: 85px 8%;
+    background:
+        linear-gradient(rgba(9,9,9,0.88), rgba(9,9,9,0.95)),
+        linear-gradient(120deg, #310509, #090909);
+    border-top: 1px solid #351014;
+    border-bottom: 1px solid #351014;
+}
+
+.fc-cta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    color: var(--white);
+    margin: 10px 0;
+}
+
+.fc-cta p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+}
+
+/* PIE DE PÁGINA */
+
+.fc-footer {
+    background: #050505;
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 2px solid var(--red);
+}
+
+.fc-footer h2 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--white);
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.fc-footer p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.fc-footer small {
+    color: #777777;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .fc-nav {
+        flex-direction: column;
+    }
+
+    .fc-links {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .fc-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .fc-nav {
+        padding: 15px;
+    }
+
+    .fc-links {
+        gap: 12px;
+    }
+
+    .fc-links a {
+        font-size: 10px;
+    }
+
+    .fc-hero {
+        min-height: 520px;
+        padding: 65px 7%;
+    }
+
+    .fc-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-section {
+        padding: 60px 6%;
+    }
+
+    .fc-cta {
+        padding: 65px 7%;
+    }
+}

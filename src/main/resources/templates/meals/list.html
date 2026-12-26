@@ -1,111 +1,354 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+
     <title>Mis comidas | NutriTrack</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/meals.css}">
+
+    <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
 </head>
+
 <body>
 
-    <h1>Registro de comidas</h1>
+    <!-- NAVEGACIÓN -->
+    <nav class="fc-nav">
+        <a th:href="@{/}" class="fc-logo">
+            NUTRI<span>TRACK</span>
+        </a>
 
-    <form method="get" th:action="@{/meals}">
-        <label>Fecha:</label>
-        <input type="date" name="date" th:value="${selectedDate}">
-        <button type="submit">Consultar</button>
-    </form>
+        <div class="fc-links">
+            <a th:href="@{/}">INICIO</a>
+            <a th:href="@{/account}">MI CUENTA</a>
+            <a th:href="@{/foods}">ALIMENTOS</a>
+            <a th:href="@{/about}">NOSOTROS</a>
+            <a th:href="@{/contacto}">CONTACTO</a>
+        </div>
+    </nav>
 
-    <h2>Resumen diario</h2>
+    <!-- PORTADA -->
+    <header class="fc-hero" id="inicio">
 
-    <p>Calorías: <strong th:text="${totalCalories}">0</strong> kcal</p>
-    <p>Proteínas: <strong th:text="${totalProtein}">0</strong> g</p>
-    <p>Carbohidratos: <strong th:text="${totalCarbohydrates}">0</strong> g</p>
-    <p>Grasas: <strong th:text="${totalFats}">0</strong> g</p>
+        <img th:src="@{/images/food.jpg}"
+             alt="Nutrición y alimentación saludable"
+             class="fc-hero-image">
 
-    <hr>
+        <div class="fc-hero-overlay"></div>
 
-    <h2>Registrar alimento</h2>
+        <div class="fc-hero-content">
+            <span class="fc-tag">CONTROLA TU NUTRICIÓN</span>
 
-    <form method="post" th:action="@{/meals}" th:object="${mealRequest}">
+            <h1>
+                REGISTRA TUS<br>
+                <span>COMIDAS</span>
+            </h1>
 
-        <input type="hidden" th:field="*{date}">
+            <p>
+                Lleva el seguimiento de tus alimentos diarios,
+                controla tus calorías y conoce tus macronutrientes.
+            </p>
 
-        <label>Tipo de comida:</label>
-        <select th:field="*{mealType}">
-            <option value="BREAKFAST">Desayuno</option>
-            <option value="LUNCH">Almuerzo</option>
-            <option value="DINNER">Cena</option>
-            <option value="SNACK">Snack</option>
-        </select>
+            <a href="#registro" class="fc-button">
+                REGISTRAR COMIDA
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
 
-        <br><br>
+    </header>
 
-        <label>Alimento:</label>
-        <select th:field="*{foodId}" required>
-            <option value="">Selecciona un alimento</option>
-            <option th:each="food : ${foods}"
-                    th:value="${food.id}"
-                    th:text="${food.name}">
-            </option>
-        </select>
+    <!-- CONTENIDO -->
+    <main class="meals-container">
 
-        <br><br>
+        <!-- CONSULTAR FECHA -->
+        <section class="meals-date-section">
 
-        <label>Cantidad (gramos):</label>
-        <input type="number" th:field="*{quantity}"
-            min="0.01" step="0.01" required>
+            <div>
+                <span class="meals-subtitle">TU SEGUIMIENTO DIARIO</span>
+                <h2>MI ALIMENTACIÓN</h2>
+                <p>Selecciona una fecha para consultar tu registro nutricional.</p>
+            </div>
 
-        <br><br>
+            <form method="get" th:action="@{/meals}" class="meals-date-form">
 
-        <button type="submit">Registrar comida</button>
-    </form>
+                <div class="meals-date-input">
+                    <i class="fas fa-calendar-days"></i>
+                    <input type="date"
+                           name="date"
+                           th:value="${selectedDate}">
+                </div>
 
-    <hr>
+                <button type="submit">
+                    CONSULTAR <i class="fas fa-search"></i>
+                </button>
 
-    <h2>Alimentos consumidos</h2>
+            </form>
 
-    <p th:if="${#lists.isEmpty(meals)}">
-        Todavía no hay comidas registradas para esta fecha.
-    </p>
+        </section>
 
-    <table border="1" cellpadding="8">
-        <thead>
-            <tr>
-                <th>Alimento</th>
-                <th>Tipo</th>
-                <th>Cantidad</th>
-                <th>Calorías</th>
-                <th>Proteínas</th>
-                <th>Carbohidratos</th>
-                <th>Grasas</th>
-                <th>Acción</th>
-            </tr>
-        </thead>
+        <!-- RESUMEN DIARIO -->
+        <section class="meals-summary">
 
-        <tbody>
-            <tr th:each="meal : ${meals}">
-                <td th:text="${meal.foodName}"></td>
-                <td th:text="${meal.mealType}"></td>
-                <td th:text="${meal.quantity} + ' g'"></td>
-                <td th:text="${meal.calories}"></td>
-                <td th:text="${meal.protein}"></td>
-                <td th:text="${meal.carbohydrates}"></td>
-                <td th:text="${meal.fats}"></td>
-                <td>
-                    <form th:action="@{/meals/{id}/delete(id=${meal.id})}"
-                        method="post">
-                        <input type="hidden" name="date"
-                            th:value="${selectedDate}">
-                        <button type="submit">Eliminar</button>
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+            <div class="meals-section-heading">
+                <div>
+                    <span class="meals-subtitle">TUS RESULTADOS</span>
+                    <h2>RESUMEN <span>DIARIO</span></h2>
+                </div>
+                <i class="fas fa-chart-pie"></i>
+            </div>
 
-    <br>
+            <div class="meals-summary-grid">
 
-    <a th:href="@{/foods}">Volver a alimentos</a>
+                <div class="meals-summary-card calories-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div>
+                        <span>CALORÍAS</span>
+                        <h3 th:text="${totalCalories}">0</h3>
+                        <small>kcal consumidas</small>
+                    </div>
+                </div>
 
-    </body>
+                <div class="meals-summary-card protein-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div>
+                        <span>PROTEÍNAS</span>
+                        <h3 th:text="${totalProtein}">0</h3>
+                        <small>gramos</small>
+                    </div>
+                </div>
+
+                <div class="meals-summary-card carbs-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div>
+                        <span>CARBOHIDRATOS</span>
+                        <h3 th:text="${totalCarbohydrates}">0</h3>
+                        <small>gramos</small>
+                    </div>
+                </div>
+
+                <div class="meals-summary-card fats-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <div>
+                        <span>GRASAS</span>
+                        <h3 th:text="${totalFats}">0</h3>
+                        <small>gramos</small>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REGISTRAR COMIDA -->
+        <section class="meals-register-section" id="registro">
+
+            <div class="meals-section-heading">
+                <div>
+                    <span class="meals-subtitle">AÑADE A TU REGISTRO</span>
+                    <h2>REGISTRAR <span>COMIDA</span></h2>
+                </div>
+                <i class="fas fa-utensils"></i>
+            </div>
+
+            <div class="meals-register-card">
+
+                <form method="post"
+                      th:action="@{/meals}"
+                      th:object="${mealRequest}"
+                      class="meals-form">
+
+                    <input type="hidden" th:field="*{date}">
+
+                    <div class="meals-form-group">
+                        <label for="mealType">TIPO DE COMIDA</label>
+
+                        <div class="meals-field">
+                            <i class="fas fa-clock"></i>
+                            <select id="mealType" th:field="*{mealType}">
+                                <option value="BREAKFAST">Desayuno</option>
+                                <option value="LUNCH">Almuerzo</option>
+                                <option value="DINNER">Cena</option>
+                                <option value="SNACK">Snack</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="meals-form-group">
+                        <label for="foodId">ALIMENTO</label>
+
+                        <div class="meals-field">
+                            <i class="fas fa-apple-whole"></i>
+                            <select id="foodId"
+                                    th:field="*{foodId}"
+                                    required>
+                                <option value="">Selecciona un alimento</option>
+
+                                <option th:each="food : ${foods}"
+                                        th:value="${food.id}"
+                                        th:text="${food.name}">
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="meals-form-group">
+                        <label for="quantity">CANTIDAD EN GRAMOS</label>
+
+                        <div class="meals-field">
+                            <i class="fas fa-weight-scale"></i>
+                            <input type="number"
+                                   id="quantity"
+                                   th:field="*{quantity}"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Ej. 150"
+                                   required>
+                            <span class="meals-unit">g</span>
+                        </div>
+                    </div>
+
+                    <div class="meals-form-submit">
+                        <button type="submit">
+                            <i class="fas fa-plus"></i>
+                            REGISTRAR COMIDA
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- ALIMENTOS CONSUMIDOS -->
+        <section class="meals-list-section">
+
+            <div class="meals-section-heading">
+                <div>
+                    <span class="meals-subtitle">HISTORIAL DEL DÍA</span>
+                    <h2>ALIMENTOS <span>CONSUMIDOS</span></h2>
+                </div>
+                <i class="fas fa-list-check"></i>
+            </div>
+
+            <div th:if="${#lists.isEmpty(meals)}" class="meals-empty">
+                <i class="fas fa-plate-wheat"></i>
+                <h3>Aún no tienes comidas registradas</h3>
+                <p>Registra tu primera comida para comenzar el seguimiento.</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(meals)}"
+                 class="meals-table-card">
+
+                <div class="meals-table-wrapper">
+
+                    <table class="meals-table">
+
+                        <thead>
+                            <tr>
+                                <th>ALIMENTO</th>
+                                <th>TIPO</th>
+                                <th>CANTIDAD</th>
+                                <th>CALORÍAS</th>
+                                <th>PROTEÍNAS</th>
+                                <th>CARBOHIDRATOS</th>
+                                <th>GRASAS</th>
+                                <th>ACCIÓN</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="meal : ${meals}">
+
+                                <td class="meal-food-name">
+                                    <i class="fas fa-utensils"></i>
+                                    <span th:text="${meal.foodName}"></span>
+                                </td>
+
+                                <td>
+                                    <span class="meal-type"
+                                          th:text="${meal.mealType}"></span>
+                                </td>
+
+                                <td th:text="${meal.quantity} + ' g'"></td>
+
+                                <td class="meal-calories"
+                                    th:text="${meal.calories}"></td>
+
+                                <td th:text="${meal.protein} + ' g'"></td>
+
+                                <td th:text="${meal.carbohydrates} + ' g'"></td>
+
+                                <td th:text="${meal.fats} + ' g'"></td>
+
+                                <td>
+                                    <form th:action="@{/meals/{id}/delete(id=${meal.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('¿Deseas eliminar este registro?');">
+
+                                        <input type="hidden"
+                                               name="date"
+                                               th:value="${selectedDate}">
+
+                                        <button type="submit"
+                                                class="meal-delete-button"
+                                                title="Eliminar">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- VOLVER -->
+        <div class="meals-back">
+            <a th:href="@{/foods}">
+                <i class="fas fa-arrow-left"></i>
+                VOLVER A MIS ALIMENTOS
+            </a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="fc-footer">
+        <h2>NUTRI<span>TRACK</span></h2>
+        <p> · Logra tus metas · </p>
+        <small>
+            CONTACTO: viviana.kitty.nvtr@gmail.com
+            © 2026 NutriTrack. Todos los derechos reservados.
+        </small>
+    </footer>
+
+</body>
 </html>
