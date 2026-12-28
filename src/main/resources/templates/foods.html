@@ -9,25 +9,32 @@
     <link rel="stylesheet" th:href="@{/css/foods.css}">
     <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
 
-    <title>Mis alimentos - NutriTrack</title>
+    <title>Mis alimentos - NEXFIT</title>
 </head>
 
 <body>
 
     <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
-        <a th:href="@{/}" class="fc-logo">NUTRI<span>TRACK</span></a>
+        <a th:href="@{/}" class="fc-logo">NEX<span>FIT</span></a>
 
-        <div class="fc-nav-links">
+        <div class="fc-links">
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/account}">Mi cuenta</a>
             <a th:href="@{/meals}">Comidas</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="account-nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    SALIR
+                </button>
+            </form>
         </div>
     </nav>
 
     <!-- PORTADA -->
     <header class="fc-hero foods-hero">
-        <img th:src="@{/images/food.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
+        <img th:src="@{/images/foods.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
 
         <div class="fc-hero-overlay"></div>
 
@@ -41,8 +48,8 @@
                 Lleva el control de sus calorías y macronutrientes.
             </p>
 
-            <a th:href="@{/foods/new}" class="fc-button">
-                REGISTRAR ALIMENTO
+            <a th:href="@{/meals}" class="fc-button">
+                REGISTRAR COMIDA DIARIA
                 <i class="fas fa-plus"></i>
             </a>
         </div>
@@ -50,6 +57,91 @@
 
     <!-- CONTENIDO -->
     <main class="foods-container">
+
+        
+<!-- OBJETIVOS NUTRICIONALES DIARIOS -->
+<section class="daily-needs">
+
+    <div class="daily-needs-header">
+        <div>
+            <span class="foods-subtitle">TU PERFIL NUTRICIONAL</span>
+            <h2>TUS OBJETIVOS <span>DIARIOS</span></h2>
+            <p>Necesidades nutricionales estimadas según tu perfil y actividad.</p>
+        </div>
+
+        <a th:href="@{/account}" class="needs-edit-link">
+            <i class="fas fa-user-edit"></i>
+            EDITAR PERFIL
+        </a>
+    </div>
+
+    <!-- PERFIL COMPLETO -->
+    <div class="daily-needs-grid" th:if="${dailyNeeds.available}">
+
+        <article class="needs-card needs-calories">
+            <div class="needs-card-icon">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="needs-card-info">
+                <span>CALORÍAS DIARIAS</span>
+                <strong th:text="${dailyNeeds.calories}">2000</strong>
+                <small>kcal / día</small>
+            </div>
+        </article>
+
+        <article class="needs-card needs-protein">
+            <div class="needs-card-icon">
+                <i class="fas fa-drumstick-bite"></i>
+            </div>
+            <div class="needs-card-info">
+                <span>PROTEÍNAS</span>
+                <strong th:text="${dailyNeeds.protein}">120</strong>
+                <small>gramos / día</small>
+            </div>
+        </article>
+
+        <article class="needs-card needs-carbs">
+            <div class="needs-card-icon">
+                <i class="fas fa-bread-slice"></i>
+            </div>
+            <div class="needs-card-info">
+                <span>CARBOHIDRATOS</span>
+                <strong th:text="${dailyNeeds.carbohydrates}">220</strong>
+                <small>gramos / día</small>
+            </div>
+        </article>
+
+        <article class="needs-card needs-fats">
+            <div class="needs-card-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <div class="needs-card-info">
+                <span>GRASAS</span>
+                <strong th:text="${dailyNeeds.fats}">60</strong>
+                <small>gramos / día</small>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- PERFIL INCOMPLETO O SIN OBJETIVOS -->
+    <div class="needs-empty" th:unless="${dailyNeeds.available}">
+        <i class="fas fa-info-circle"></i>
+        <p th:text="${dailyNeeds.message}">
+            Completa tu perfil nutricional para consultar tus objetivos.
+        </p>
+        <a th:href="@{/account}" class="foods-add-button">
+            COMPLETAR MI PERFIL
+        </a>
+    </div>
+
+    <p class="needs-disclaimer" th:if="${dailyNeeds.available}">
+        <i class="fas fa-info-circle"></i>
+        Valores estimados a partir de tu perfil. No representan una prescripción nutricional individual.
+    </p>
+
+</section>
+
 
         <section class="foods-heading">
             <div>
@@ -162,9 +254,9 @@
 
     <!-- PIE DE PÁGINA -->
     <footer class="fc-footer">
-        <h2>NUTRI<span>TRACK</span></h2>
+        <h2>NEXT<span>FIT</span></h2>
         <p> · Logra tus metas · </p>
-        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NutriTrack. Todos los derechos reservados.</small>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NEXFIT. Todos los derechos reservados.</small>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>

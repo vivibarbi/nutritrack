@@ -1,0 +1,672 @@
+:root {
+    --nf-red: #e50914;
+    --nf-red-light: #ff3038;
+    --nf-black: #090909;
+    --nf-bg: #101010;
+    --nf-panel: #171717;
+    --nf-panel-light: #202020;
+    --nf-border: #303030;
+    --nf-white: #ffffff;
+    --nf-text: #eeeeee;
+    --nf-muted: #a0a0a0;
+}
+
+/* CONTENEDOR GENERAL */
+
+#calculadora {
+    background: #0c0c0c;
+}
+
+.calculator-panel,
+.fc-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #191919, #111111);
+    border: 1px solid var(--nf-border);
+    border-radius: 12px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.calculator-panel {
+    border-top: 3px solid var(--nf-red);
+}
+
+.calculator-panel h2,
+.fc-macros h2,
+.references h2 {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--nf-white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.calculator-panel h2 i,
+.fc-macros h2 i,
+.references h2 i {
+    color: var(--nf-red);
+}
+
+.calculator-panel > p,
+.fc-macros > p,
+.references > p {
+    color: var(--nf-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* FORMULARIO */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-field label {
+    color: #d8d8d8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 15px;
+    background: #0b0b0b;
+    color: var(--nf-white);
+    border: 1px solid #383838;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-field input::placeholder {
+    color: #666;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: var(--nf-red);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, .12);
+}
+
+.form-field select option {
+    background: #111;
+    color: white;
+}
+
+/* BOTÓN CALCULAR */
+
+.form-actions {
+    display: flex;
+    margin-top: 30px;
+}
+
+.form-actions button {
+    min-height: 49px;
+    padding: 14px 27px;
+    border: none;
+    border-radius: 5px;
+    background: var(--nf-red);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.form-actions button:hover {
+    background: var(--nf-red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(229, 9, 20, .2);
+}
+
+/* =========================================
+   RESULTADOS ENERGÉTICOS
+========================================= */
+
+.fc-results {
+    max-width: 1100px;
+    margin: 35px auto 0;
+    padding: 0;
+    border: none;
+}
+
+.fc-results.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.fc-results .card {
+    position: relative;
+    overflow: hidden;
+    min-height: 155px;
+    padding: 24px 20px;
+    background: linear-gradient(145deg, #1b1b1b, #111);
+    border: 1px solid #303030;
+    border-radius: 10px;
+    transition: transform .25s, border-color .25s;
+}
+
+.fc-results .card:hover {
+    transform: translateY(-4px);
+    border-color: #5a2529;
+}
+
+.fc-results .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--nf-red);
+}
+
+.fc-results .card h3 {
+    color: #bcbcbc;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.fc-results .card p {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 7px;
+}
+
+.fc-results .card small {
+    color: #777;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Destacar las calorías objetivo */
+
+.fc-results .card:nth-child(3) {
+    background: linear-gradient(145deg, #351014, #171010);
+    border-color: #68232a;
+}
+
+.fc-results .card:nth-child(3) p {
+    color: var(--nf-red-light);
+}
+
+/* =========================================
+   MACRONUTRIENTES
+========================================= */
+
+.fc-macros {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    padding: 30px;
+    border: 1px solid var(--nf-border);
+    border-radius: 12px;
+    background: #151515;
+}
+
+.fc-macros h2 {
+    margin-bottom: 8px;
+}
+
+.fc-macros > p {
+    margin-bottom: 25px;
+}
+
+/* Tres tarjetas refinadas */
+
+.macro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.macro {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: 25px 22px;
+    background: #0d0d0d;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    text-align: left;
+    transition: transform .25s, border-color .25s;
+}
+
+.macro:hover {
+    transform: translateY(-5px);
+    border-color: #555;
+}
+
+.macro i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 22px;
+    border-radius: 9px;
+    background: rgba(229, 9, 20, .12);
+    color: var(--nf-red-light);
+    font-size: 19px;
+}
+
+.macro h3 {
+    color: #bcbcbc;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.macro p {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.macro p::after {
+    content: "";
+}
+
+/* Acentos individuales */
+
+.macro.proteina {
+    border-top: 3px solid #e50914;
+}
+
+.macro.carbo {
+    border-top: 3px solid #e5a52e;
+}
+
+.macro.grasa {
+    border-top: 3px solid #319b78;
+}
+
+.macro.proteina i {
+    color: #ff4650;
+    background: rgba(229, 9, 20, .12);
+}
+
+.macro.carbo i {
+    color: #e5a52e;
+    background: rgba(229, 165, 46, .12);
+}
+
+.macro.grasa i {
+    color: #48bd94;
+    background: rgba(49, 155, 120, .12);
+}
+
+/* AVISO */
+
+.calculator-disclaimer {
+    max-width: 1100px;
+    margin: 22px auto 0;
+    padding: 16px 19px;
+    background: #171717;
+    border: 1px solid #303030;
+    border-left: 3px solid var(--nf-red);
+    border-radius: 5px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   METODOLOGÍA
+========================================= */
+
+.formulas {
+    padding: 90px 8%;
+    background:
+        radial-gradient(ellipse at top, rgba(229, 9, 20, .08), transparent 55%),
+        #090909;
+}
+
+.formulas-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.formulas-header {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.formulas-tag {
+    display: inline-block;
+    color: var(--nf-red-light);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    margin-bottom: 14px;
+}
+
+.formulas-header h2 {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 5vw, 45px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.formulas-header p {
+    color: var(--nf-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Tarjetas de metodología */
+
+.formula-card {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 17px;
+    padding: 28px;
+    background: linear-gradient(135deg, #191919, #111);
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    transition: border-color .25s, transform .25s;
+}
+
+.formula-card:hover {
+    border-color: #652329;
+    transform: translateY(-2px);
+}
+
+.formula-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    background: rgba(229, 9, 20, .12);
+    border: 1px solid rgba(229, 9, 20, .3);
+    border-radius: 8px;
+    color: var(--nf-red-light);
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.formula-content h3 {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.formula-content > p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.formula-box {
+    padding: 17px 19px;
+    background: #0b0b0b;
+    border: 1px solid #303030;
+    border-left: 3px solid var(--nf-red);
+    border-radius: 5px;
+    margin: 14px 0;
+}
+
+.formula-box strong {
+    display: block;
+    color: #eee;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.formula-box p {
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.formula-box small {
+    display: block;
+    color: #858585;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.formula-source {
+    display: inline-block;
+    color: #888;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* LISTA DE ACTIVIDAD */
+
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.activity-list span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    background: #0c0c0c;
+    border: 1px solid #292929;
+    border-radius: 5px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.activity-list b {
+    color: var(--nf-red-light);
+}
+
+/* LISTA DE OBJETIVOS */
+
+.goal-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.goal-list div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 15px;
+    background: #0c0c0c;
+    border: 1px solid #292929;
+    border-radius: 5px;
+}
+
+.goal-list span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.goal-list strong {
+    color: var(--nf-red-light);
+    font-size: 13px;
+}
+
+/* =========================================
+   REFERENCIAS CIENTÍFICAS
+========================================= */
+
+.references {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 10px;
+}
+
+.references ul {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    margin-top: 22px;
+}
+
+.references li {
+    position: relative;
+    padding: 17px 18px 17px 43px;
+    background: #0d0d0d;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.references li::before {
+    content: "\f02d";
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    color: var(--nf-red);
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+.references li a {
+    display: inline;
+    color: var(--nf-red-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.references li a:hover {
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .fc-results.dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .macro-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .formulas {
+        padding: 70px 5%;
+    }
+}
+
+@media (max-width: 650px) {
+    .calculator-panel,
+    .fc-macros,
+    .references {
+        padding: 23px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .fc-results.dashboard {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .fc-results .card {
+        min-height: 135px;
+        padding: 18px 14px;
+    }
+
+    .fc-results .card p {
+        font-size: 28px;
+    }
+
+    .macro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .macro {
+        min-height: 150px;
+    }
+
+    .formula-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 21px;
+    }
+
+    .formula-number {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .activity-list {
+        grid-template-columns: 1fr;
+    }
+
+    .formulas {
+        padding: 60px 18px;
+    }
+
+    .references li {
+        padding-left: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .fc-results.dashboard {
+        grid-template-columns: 1fr;
+    }
+}

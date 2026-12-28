@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#090909">
     <meta name="description" content="NutriTrack: controla tu alimentación y alcanza tus objetivos nutricionales.">
 
-    <title>NutriTrack | Tu progreso, tu nutrición</title>
+    <title>NEXFIT | Tu progreso..</title>
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,9 @@
     <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- CSS de NutriTrack -->
+    <!-- CSS  -->
     <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
 </head>
 
 <body>
@@ -25,7 +26,7 @@
     <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
         <a th:href="@{/}" class="fc-logo">
-            NUTRI<span>TRACK</span>
+            NEX<span>FIT</span>
         </a>
 
         <div class="fc-links">
@@ -47,13 +48,11 @@
         <span class="fc-tag">TU CAMBIO COMIENZA HOY</span>
 
         <h1>
-            CUIDA TU<br>
-            <span>NUTRICIÓN</span>
+            SUPERA TUS<br><span>LÍMITES</span>
         </h1>
 
         <p>
-            Conoce tus alimentos, controla tus calorías y macronutrientes
-            y construye hábitos para alcanzar tus objetivos.
+            Conoce tu cuerpo, calcula tus necesidades nutricionales y construye una mejor versión de ti.
         </p>
 
         <a th:href="@{/account}" class="fc-button">
@@ -67,7 +66,7 @@
     <main>
         <section class="fc-section">
             <div class="fc-section-title">
-                <span>BIENVENIDO A NUTRITRACK</span>
+                <span>BIENVENIDO A NEXTFIT</span>
                 <h2>CONVIERTE TUS HÁBITOS EN PROGRESO</h2>
                 <p>
                     Tu espacio personal para organizar tu alimentación
@@ -110,13 +109,301 @@
             </div>
         </section>
 
+
+    <!-- CALCULADORA NUTRICIONAL -->
+        <section class="fc-section" id="calculadora">
+
+            <div class="fc-section-title">
+                <span>PLAN PERSONALIZADO</span>
+                <h2>CALCULA TUS NECESIDADES</h2>
+                <p> Introduce tus datos para conocer tus necesidades energéticas y nutricionales estimadas. </p>
+            </div>
+
+            <div class="fc-panel calculator-panel">
+
+                <h2><i class="fas fa-calculator"></i> Mi calculadora nutricional</h2>
+
+                <form id="fitnessForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+                            <label for="peso">Peso actual (kg)</label>
+                            <input type="number" id="peso" step="0.1" min="1" placeholder="Ej. 70.5" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="altura">Altura (cm)</label>
+                            <input type="number" id="altura" step="0.1" min="1" placeholder="Ej. 170" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="edad">Edad</label>
+                            <input type="number" id="edad" min="15" max="100" placeholder="Ej. 25" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="sexo">Sexo utilizado para la fórmula</label>
+                            <select id="sexo" required>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="actividad">Actividad física</label>
+                            <select id="actividad" required>
+                                <option value="SEDENTARIO">Sedentario</option>
+                                <option value="LIGERO">Ligero</option>
+                                <option value="MODERADO">Moderado</option>
+                                <option value="ALTO">Alto</option>
+                                <option value="MUY_ALTO">Muy alto</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="objetivo">Objetivo</label>
+                            <select id="objetivo" required>
+                                <option value="PERDER">Perder peso</option>
+                                <option value="MANTENER">Mantener peso</option>
+                                <option value="GANAR">Ganar masa</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="fc-button">
+                            <i class="fas fa-fire"></i>
+                            CALCULAR MI PLAN
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- RESULTADOS -->
+            <section id="resultados" class="dashboard fc-results hidden">
+
+                <div class="card">
+                    <h3>Metabolismo basal</h3>
+                    <p id="tmb">0</p>
+                    <small>kcal / día</small>
+                </div>
+
+                <div class="card">
+                    <h3>Gasto energético diario</h3>
+                    <p id="tdee">0</p>
+                    <small>kcal / día</small>
+                </div>
+
+                <div class="card">
+                    <h3>Calorías objetivo</h3>
+                    <p id="calorias">0</p>
+                    <small>kcal / día</small>
+                </div>
+
+                <div class="card">
+                    <h3>Índice de masa corporal</h3>
+                    <p id="imc">0</p>
+                    <small>IMC</small>
+                </div>
+
+            </section>
+
+            <!-- MACRONUTRIENTES -->
+            <section id="macros" class="fc-panel fc-macros hidden">
+
+                <h2><i class="fas fa-utensils"></i> Mis macronutrientes diarios</h2>
+
+                <p>Distribución estimada de tus nutrientes.</p>
+
+                <div class="macro-grid">
+
+                    <div class="macro proteina">
+                        <i class="fas fa-drumstick-bite"></i>
+                        <h3>Proteínas</h3>
+                        <p id="proteinas">0 g</p>
+                    </div>
+
+                    <div class="macro carbo">
+                        <i class="fas fa-bread-slice"></i>
+                        <h3>Carbohidratos</h3>
+                        <p id="carbohidratos">0 g</p>
+                    </div>
+
+                    <div class="macro grasa">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Grasas</h3>
+                        <p id="grasas">0 g</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <p class="calculator-disclaimer">
+                Los resultados son estimaciones orientativas y no sustituyen una evaluación nutricional profesional.
+            </p>
+
+        </section>
+
+        
+
+        <!-- METODOLOGÍA -->
+<section class="formulas" id="metodologia">
+
+    <div class="formulas-container">
+
+        <div class="formulas-header">
+            <span class="formulas-tag">NEXTFIT · METODOLOGÍA</span>
+            <h2>La ciencia detrás de tus resultados</h2>
+            <p>Conoce las fórmulas utilizadas para estimar tus necesidades energéticas y nutricionales.</p>
+        </div>
+
+        <article class="formula-card">
+            <div class="formula-number">01</div>
+            <div class="formula-content">
+                <h3>Tasa Metabólica Basal (TMB)</h3>
+                <p>Calcula la energía que tu organismo necesita en reposo para mantener sus funciones vitales.</p>
+                <div class="formula-box">
+                    <strong>Hombres</strong>
+                    <p>TMB = (10 × peso) + (6.25 × altura) - (5 × edad) + 5</p>
+                    <strong>Mujeres</strong>
+                    <p>TMB = (10 × peso) + (6.25 × altura) - (5 × edad) - 161</p>
+                </div>
+                <span class="formula-source">Fuente: Mifflin-St Jeor (1990).</span>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">02</div>
+            <div class="formula-content">
+                <h3>Gasto Energético Diario (TDEE)</h3>
+                <p>Estima las calorías que gastas diariamente según tu nivel de actividad física.</p>
+                <div class="formula-box">
+                    <p>TDEE = TMB × Factor de actividad</p>
+                </div>
+                <div class="activity-list">
+                    <span>Sedentario <b>1.20</b></span>
+                    <span>Ligero <b>1.375</b></span>
+                    <span>Moderado <b>1.55</b></span>
+                    <span>Alto <b>1.725</b></span>
+                    <span>Muy alto <b>1.90</b></span>
+                </div>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">03</div>
+            <div class="formula-content">
+                <h3>Calorías según tu objetivo</h3>
+                <p>Ajustamos el gasto energético de acuerdo con el objetivo que hayas seleccionado.</p>
+                <div class="goal-list">
+                    <div><span>Perder peso</span><strong>TDEE × 0.85</strong></div>
+                    <div><span>Mantener peso</span><strong>TDEE × 1.00</strong></div>
+                    <div><span>Ganar peso</span><strong>TDEE × 1.10</strong></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">04</div>
+            <div class="formula-content">
+                <h3>Proteínas</h3>
+                <p>Estimamos la cantidad diaria de proteínas según el peso corporal.</p>
+                <div class="formula-box">
+                    <p>Proteínas = Peso × 1.8 g</p>
+                    <small>4 kcal por cada gramo de proteína.</small>
+                </div>
+                <span class="formula-source">Referencia: ISSN (2017).</span>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">05</div>
+            <div class="formula-content">
+                <h3>Grasas</h3>
+                <p>Calculamos una cantidad estimada de grasas en función del peso corporal.</p>
+                <div class="formula-box">
+                    <p>Grasas = Peso × 0.8 g</p>
+                    <small>9 kcal por cada gramo de grasa.</small>
+                </div>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">06</div>
+            <div class="formula-content">
+                <h3>Carbohidratos</h3>
+                <p>Calculamos los carbohidratos utilizando las calorías restantes después de proteínas y grasas.</p>
+                <div class="formula-box">
+                    <p>Carbohidratos = (Calorías - (Proteínas × 4) - (Grasas × 9)) / 4</p>
+                    <small>4 kcal por cada gramo de carbohidrato.</small>
+                </div>
+                <span class="formula-source">Referencia: factores generales de Atwater.</span>
+            </div>
+        </article>
+
+        <article class="formula-card">
+            <div class="formula-number">07</div>
+            <div class="formula-content">
+                <h3>Índice de Masa Corporal (IMC)</h3>
+                <p>Relaciona el peso corporal con la altura para obtener un indicador antropométrico.</p>
+                <div class="formula-box">
+                    <p>IMC = Peso / (Altura en metros)²</p>
+                </div>
+                <span class="formula-source">Fuente: Organización Mundial de la Salud (OMS).</span>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- REFERENCIAS -->
+<section class="fc-section">
+    <div class="fc-panel references">
+        <h2><i class="fas fa-book"></i> Referencias científicas</h2>
+        <p>Fuentes utilizadas como referencia metodológica.</p>
+
+        <ul>
+            <li>
+                Mifflin et al. (1990).
+                <a href="https://doi.org/10.1093/ajcn/51.2.241" target="_blank" rel="noopener">
+                    A new predictive equation for resting energy expenditure.
+                </a>
+            </li>
+            <li>
+                Jäger et al. (2017).
+                <a href="https://doi.org/10.1186/s12970-017-0177-8" target="_blank" rel="noopener">
+                    ISSN Position Stand: Protein and Exercise.
+                </a>
+            </li>
+            <li>
+                Organización Mundial de la Salud.
+                <a href="https://www.who.int/" target="_blank" rel="noopener">
+                    World Health Organization.
+                </a>
+            </li>
+            <li>
+                USDA.
+                <a href="https://www.nal.usda.gov/" target="_blank" rel="noopener">
+                    National Agricultural Library.
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
         <!-- LLAMADA A LA ACCIÓN -->
         <section class="fc-cta">
             <span class="fc-tag">TU PROGRESO EMPIEZA AQUÍ</span>
             <h2>ALIMENTA TUS OBJETIVOS</h2>
             <p>
-                Cada elección cuenta. Empieza a llevar un seguimiento
-                de tu alimentación con NutriTrack.
+                Cada elección cuenta. Empieza a llevar un seguimiento de tu alimentación con NEXFIT.
             </p>
             <a th:href="@{/account}" class="fc-button">
                 IR A MI CUENTA
@@ -127,10 +414,12 @@
 
     <!-- PIE DE PÁGINA -->
     <footer class="fc-footer">
-        <h2>NUTRI<span>TRACK</span></h2>
+        <h2>NEXT<span>FIT</span></h2>
         <p> · Logra tus metas · </p>
-        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NutriTrack. Todos los derechos reservados.</small>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NEXFIT. Todos los derechos reservados.</small>
     </footer>
+
+    <script th:src="@{/js/calculator.js}"></script>
 
 </body>
 </html>

@@ -6,17 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090909">
 
-    <title>Mi cuenta | NutriTrack</title>
+    <title>Mi cuenta | NEXFIT</title>
 
-    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- CSS -->
     <link rel="stylesheet" th:href="@{/css/styles.css}">
     <link rel="stylesheet" th:href="@{/css/account.css}">
 
@@ -27,56 +24,58 @@
 
     <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
+
         <a th:href="@{/}" class="fc-logo">
-            NUTRI<span>TRACK</span>
+            NEX<span>FIT</span>
         </a>
 
         <div class="fc-links">
             <a th:href="@{/}">INICIO</a>
-            <a th:href="@{/foods}">ALIMENTOS</a>
-            <a th:href="@{/meals}">COMIDAS</a>
+            <!--<a th:href="@{/foods}">ALIMENTOS</a>
+            <a th:href="@{/meals}">COMIDAS</a>-->
+            <a href="#servicios">SERVICIOS</a>
             <a th:href="@{/about}">NOSOTROS</a>
             <a th:href="@{/contacto}">CONTACTO</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="account-nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    SALIR
+                </button>
+            </form>
         </div>
+
     </nav>
 
     <!-- PORTADA -->
     <header class="fc-hero" id="inicio">
 
-        <img th:src="@{/images/fitness.jpg}"
-             alt="Nutrición y estilo de vida saludable"
-             class="fc-hero-image">
+        <img th:src="@{/images/fitness.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
 
         <div class="fc-hero-overlay"></div>
 
         <div class="fc-hero-content">
+
             <span class="fc-tag">TU ESPACIO PERSONAL</span>
-
-            <h1>
-                BIENVENIDO A<br>
-                <span>MI CUENTA</span>
-            </h1>
-
-            <p>
-                Consulta tu información personal y administra
-                tu experiencia dentro de NutriTrack.
-            </p>
+            <h1>BIENVENIDO A<br><span>NEXFIT</span> </h1>
+            <p>Administra tu información y consulta tus objetivos fitnes.</p>
 
             <a href="#mi-perfil" class="fc-button">
                 VER MI PERFIL
                 <i class="fas fa-arrow-right"></i>
             </a>
+
         </div>
 
     </header>
 
-    <!-- CONTENIDO DE CUENTA -->
     <main class="account-container" id="mi-perfil">
 
+        <!-- DATOS DE CUENTA -->
         <div class="account-heading">
             <span class="fc-tag">TU ESPACIO PERSONAL</span>
             <h1>MI <span>CUENTA</span></h1>
-            <p>Administra tu perfil y consulta tus datos personales.</p>
+            <p>Tu información personal.</p>
         </div>
 
         <section class="account-card">
@@ -95,10 +94,6 @@
 
                 <h2 th:text="${user.name()}">Nombre de usuario</h2>
 
-                <p th:text="${user.email()}">
-                    correo@ejemplo.com
-                </p>
-
                 <span class="account-status">
                     <i class="fas fa-circle"></i>
                     Cuenta conectada
@@ -106,90 +101,83 @@
 
             </div>
 
-            <div class="account-divider"></div>
-
-            <div class="account-details">
-
-                <div class="account-detail">
-                    <span class="account-detail-icon">
-                        <i class="fas fa-user"></i>
-                    </span>
-
-                    <div>
-                        <small>NOMBRE COMPLETO</small>
-                        <p th:text="${user.name()}"></p>
-                    </div>
-                </div>
-
-                <div class="account-detail">
-                    <span class="account-detail-icon">
-                        <i class="fas fa-envelope"></i>
-                    </span>
-
-                    <div>
-                        <small>CORREO ELECTRÓNICO</small>
-                        <p th:text="${user.email()}"></p>
-                    </div>
-                </div>
-
-                <div class="account-detail">
-                    <span class="account-detail-icon">
-                        <i class="fab fa-google"></i>
-                    </span>
-
-                    <div>
-                        <small>GOOGLE ID</small>
-                        <p class="account-google-id"
-                           th:text="${user.googleId()}"></p>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="account-actions">
-
-                <a th:href="@{/foods}" class="fc-button">
-                    MIS ALIMENTOS
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="account-logout">
-                        <i class="fas fa-sign-out-alt"></i>
-                        CERRAR SESIÓN
-                    </button>
-                </form>
-
-            </div>
-
         </section>
 
         <!-- PERFIL NUTRICIONAL -->
-         
         <section class="nutrition-profile">
 
             <div class="account-heading">
                 <span class="fc-tag">TUS OBJETIVOS</span>
                 <h1>PERFIL <span>NUTRICIONAL</span></h1>
-                <p>Completa tus datos para calcular tus objetivos diarios.</p>
+                <p>Tu información física y tus preferencias.</p>
             </div>
 
-            <form id="nutritionForm" th:action="@{/profile}"
-                th:object="${profile}" method="post"
-                class="nutrition-form">
+            <div id="profileDisplay" class="nutrition-display">
+
+                <div class="nutrition-data">
+                    <span>EDAD</span>
+                    <strong th:text="${profile.age != null ? profile.age + ' años' : 'Sin registrar'}">Sin registrar</strong>
+                </div>
+
+                <div class="nutrition-data">
+                    <span>SEXO</span>
+                    <strong th:text="${profile.sex == 'MALE' ? 'Hombre' : (profile.sex == 'FEMALE' ? 'Mujer' : 'Sin registrar')}">Sin registrar</strong>
+                </div>
+
+                <div class="nutrition-data">
+                    <span>PESO</span>
+                    <strong th:text="${profile.weight != null ? profile.weight + ' kg' : 'Sin registrar'}">Sin registrar</strong>
+                </div>
+
+                <div class="nutrition-data">
+                    <span>ALTURA</span>
+                    <strong th:text="${profile.height != null ? profile.height + ' cm' : 'Sin registrar'}">Sin registrar</strong>
+                </div>
+
+                <div class="nutrition-data">
+                    <span>ACTIVIDAD FÍSICA</span>
+                    <strong th:text="${profile.activityLevel == 'SEDENTARY' ? 'Sedentaria' :
+                        (profile.activityLevel == 'LIGHT' ? 'Ligera' :
+                        (profile.activityLevel == 'MODERATE' ? 'Moderada' :
+                        (profile.activityLevel == 'HIGH' ? 'Alta' :
+                        (profile.activityLevel == 'VERY_HIGH' ? 'Muy alta' : 'Sin registrar'))))}">Sin registrar</strong>
+                </div>
+
+                <div class="nutrition-data">
+                    <span>OBJETIVO</span>
+                    <strong th:text="${profile.goal == 'LOSE_WEIGHT' ? 'Perder peso' :
+                        (profile.goal == 'MAINTAIN_WEIGHT' ? 'Mantener peso' :
+                        (profile.goal == 'GAIN_MUSCLE' ? 'Ganar masa muscular' : 'Sin registrar'))}">Sin registrar</strong>
+                </div>
+
+                <button type="button" id="editProfileBtn" class="fc-button">
+                    <i class="fas fa-pen"></i>
+                    EDITAR PERFIL
+                </button>
+
+            </div>
+
+            <!-- FORMULARIO DE EDICIÓN -->
+            <form id="nutritionForm"
+                  th:action="@{/profile}"
+                  th:object="${profile}"
+                  method="post"
+                  class="nutrition-form"
+                  style="display:none;">
+
+                <input type="hidden" th:field="*{id}">
 
                 <div class="nutrition-fields">
 
                     <div class="nutrition-field">
                         <label>EDAD</label>
-                        <input type="number" th:field="*{age}" min="15" max="100"
-                            placeholder="Ej. 25" required disabled>
+                        <input type="number" th:field="*{age}"
+                               min="15" max="100" required>
                     </div>
 
                     <div class="nutrition-field">
                         <label>SEXO</label>
-                        <select th:field="*{sex}" required disabled>
-                            <option value="">Selecciona</option>
+                        <select th:field="*{sex}" required>
                             <option value="MALE">Hombre</option>
                             <option value="FEMALE">Mujer</option>
                         </select>
@@ -197,20 +185,19 @@
 
                     <div class="nutrition-field">
                         <label>PESO (KG)</label>
-                        <input type="number" th:field="*{weight}" step="0.1"
-                            required disabled>
+                        <input type="number" th:field="*{weight}"
+                               step="0.1" min="1" required>
                     </div>
 
                     <div class="nutrition-field">
                         <label>ALTURA (CM)</label>
-                        <input type="number" th:field="*{height}" step="0.1"
-                            required disabled>
+                        <input type="number" th:field="*{height}"
+                               step="0.1" min="1" required>
                     </div>
 
                     <div class="nutrition-field">
                         <label>ACTIVIDAD FÍSICA</label>
-                        <select th:field="*{activityLevel}" required disabled>
-                            <option value="">Selecciona</option>
+                        <select th:field="*{activityLevel}" required>
                             <option value="SEDENTARY">Sedentaria</option>
                             <option value="LIGHT">Ligera</option>
                             <option value="MODERATE">Moderada</option>
@@ -221,8 +208,7 @@
 
                     <div class="nutrition-field">
                         <label>MI OBJETIVO</label>
-                        <select th:field="*{goal}" required disabled>
-                            <option value="">Selecciona</option>
+                        <select th:field="*{goal}" required>
                             <option value="LOSE_WEIGHT">Perder peso</option>
                             <option value="MAINTAIN_WEIGHT">Mantener peso</option>
                             <option value="GAIN_MUSCLE">Ganar masa muscular</option>
@@ -231,36 +217,90 @@
 
                 </div>
 
-                <button type="button" id="editProfileBtn" class="fc-button">
-                    <i class="fas fa-pen"></i>
-                    EDITAR PERFIL
-                </button>
+                <div class="nutrition-actions">
 
-                <button type="submit" id="saveProfileBtn" class="fc-button" style="display:none;">
-                    <i class="fas fa-save"></i>
-                    GUARDAR CAMBIOS
-                </button>
+                    <button type="submit" class="fc-button">
+                        <i class="fas fa-save"></i>
+                        GUARDAR CAMBIOS
+                    </button>
 
-                <button type="button" id="cancelProfileBtn" class="account-logout" style="display:none;">
-                    CANCELAR
-                </button>
+                    <button type="button" id="cancelProfileBtn"
+                            class="account-logout">
+                        CANCELAR
+                    </button>
+
+                </div>
 
             </form>
 
         </section>
 
+
+       <!-- SERVICIOS -->
+        <section class="fc-section" id="servicios">
+
+            <div class="fc-section-title">
+                <span>NEXTFIT</span>
+                <h2>CONTINÚA TU PROGRESO</h2>
+                <p> Trabaja en tus objetivos y construye hábitos saludables.</p>
+            </div>
+
+            <div class="fc-info-grid">
+
+                <article class="fc-info-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Mi peso</h3>
+                    <p>
+                        Registra tu peso diariamente y consulta
+                        tu evolución física mediante gráficos.
+                    </p>
+                    <a href="/progreso.html" class="fc-button">
+                        VER MI PROGRESO
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="fc-info-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Entrenamiento</h3>
+                    <p>
+                        Organiza tus entrenamientos y trabaja
+                        constantemente por tus metas.
+                    </p>
+                    <a href="/entrenamiento.html" class="fc-button">
+                        VER MI ENTRENAMIENTO
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </article>
+
+
+                <article class="fc-info-card">
+
+                    <i class="fas fa-apple-whole"></i>
+
+                    <h3>Nutrición</h3>
+
+                    <p>Aprende a mejorar tus hábitos alimenticios y cuidar tu nutrición.</p>
+                    <a th:href="@{/foods}" class="fc-button">
+                        VER MI NUTRICION
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
     </main>
 
-    <!-- PIE DE PÁGINA -->
+    <!-- FOOTER -->
     <footer class="fc-footer">
-        <h2>NUTRI<span>TRACK</span></h2>
+       <h2>NEXT<span>FIT</span></h2>
         <p> · Logra tus metas · </p>
-        <small>
-            CONTACTO: viviana.kitty.nvtr@gmail.com
-            © 2026 NutriTrack. Todos los derechos reservados.
-        </small>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NEXFIT. Todos los derechos reservados.</small>
     </footer>
-
 
     <script th:src="@{/js/account.js}"></script>
 

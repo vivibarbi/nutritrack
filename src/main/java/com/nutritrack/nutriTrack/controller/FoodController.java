@@ -1,8 +1,12 @@
 package com.nutritrack.nutriTrack.controller;
 
 import com.nutritrack.nutriTrack.dto.FoodRequest;
+import com.nutritrack.nutriTrack.model.DailyNutritionNeeds;
 import com.nutritrack.nutriTrack.model.Food;
+import com.nutritrack.nutriTrack.model.UserProfile;
+import com.nutritrack.nutriTrack.service.DailyNutritionNeedsService;
 import com.nutritrack.nutriTrack.service.FoodService;
+import com.nutritrack.nutriTrack.service.UserProfileService;
 
 import jakarta.validation.Valid;
 
@@ -19,14 +23,26 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class FoodController {
 
     private final FoodService foodService;
+    private final UserProfileService profileService;
+    private final DailyNutritionNeedsService nutritionNeedsService;
 
-    public FoodController(FoodService foodService) {
+    public FoodController(FoodService foodService,
+        UserProfileService profileService,
+        DailyNutritionNeedsService nutritionNeedsService) {
         this.foodService = foodService;
+        this.profileService = profileService;
+        this.nutritionNeedsService = nutritionNeedsService;
     }
 
     @GetMapping
     public String findAll(Model model) {
         model.addAttribute("foods",foodService.findAll());
+
+        UserProfile profile = profileService.getProfile().orElse(null);
+        DailyNutritionNeeds dailyNeeds = nutritionNeedsService.calculate(profile);
+
+        model.addAttribute("dailyNeeds", dailyNeeds);
+
         return "foods";
     }
 

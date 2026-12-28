@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090909">
 
-    <title>Mis comidas | NutriTrack</title>
+    <title>Mis comidas | NEXFIT</title>
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
     <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
         <a th:href="@{/}" class="fc-logo">
-            NUTRI<span>TRACK</span>
+            NEX<span>FIT</span>
         </a>
 
         <div class="fc-links">
@@ -37,6 +37,13 @@
             <a th:href="@{/foods}">ALIMENTOS</a>
             <a th:href="@{/about}">NOSOTROS</a>
             <a th:href="@{/contacto}">CONTACTO</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="account-nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    SALIR
+                </button>
+            </form>
         </div>
     </nav>
 
@@ -99,6 +106,7 @@
 
         </section>
 
+
         <!-- RESUMEN DIARIO -->
         <section class="meals-summary">
 
@@ -109,54 +117,161 @@
                 </div>
                 <i class="fas fa-chart-pie"></i>
             </div>
+            
+            
+            <div class="meals-summary-grid" th:if="${dailyNeeds.available}">
 
-            <div class="meals-summary-grid">
-
+                <!-- CALORÍAS -->
                 <div class="meals-summary-card calories-card">
                     <div class="summary-icon">
                         <i class="fas fa-fire"></i>
                     </div>
+
                     <div>
                         <span>CALORÍAS</span>
                         <h3 th:text="${totalCalories}">0</h3>
-                        <small>kcal consumidas</small>
+
+                        <small>
+                            de <strong th:text="${caloriesTarget}">0</strong> kcal
+                        </small>
+
+                        <div class="summary-progress">
+                            <div class="summary-progress-fill"
+                                th:style="'width:' + ${T(java.lang.Math).min(100, caloriesPercentage)} + '%'">
+                            </div>
+                        </div>
+
+                        <small th:if="${!caloriesExceeded}" class="remaining-text">
+                            Te faltan
+                            <strong th:text="${caloriesRemaining}">0</strong> kcal
+                        </small>
+
+                        <small th:if="${caloriesExceeded}" class="exceeded-text">
+                            Te excediste por
+                            <strong th:text="${caloriesOverAmount}">0</strong> kcal
+                        </small>
                     </div>
                 </div>
 
+
+                <!-- PROTEÍNAS -->
                 <div class="meals-summary-card protein-card">
                     <div class="summary-icon">
                         <i class="fas fa-dumbbell"></i>
                     </div>
+
                     <div>
                         <span>PROTEÍNAS</span>
                         <h3 th:text="${totalProtein}">0</h3>
-                        <small>gramos</small>
+
+                        <small>
+                            de <strong th:text="${proteinTarget}">0</strong> g
+                        </small>
+
+                        <div class="summary-progress">
+                            <div class="summary-progress-fill"
+                                th:style="'width:' + ${T(java.lang.Math).min(100, proteinPercentage)} + '%'">
+                            </div>
+                        </div>
+
+                        <small th:if="${!proteinExceeded}" class="remaining-text">
+                            Te faltan
+                            <strong th:text="${proteinRemaining}">0</strong> g
+                        </small>
+
+                        <small th:if="${proteinExceeded}" class="exceeded-text">
+                            Te excediste por
+                            <strong th:text="${proteinOverAmount}">0</strong> g
+                        </small>
                     </div>
                 </div>
 
+
+                <!-- CARBOHIDRATOS -->
                 <div class="meals-summary-card carbs-card">
                     <div class="summary-icon">
                         <i class="fas fa-bread-slice"></i>
                     </div>
+
                     <div>
                         <span>CARBOHIDRATOS</span>
                         <h3 th:text="${totalCarbohydrates}">0</h3>
-                        <small>gramos</small>
+
+                        <small>
+                            de <strong th:text="${carbohydratesTarget}">0</strong> g
+                        </small>
+
+                        <div class="summary-progress">
+                            <div class="summary-progress-fill"
+                                th:style="'width:' + ${T(java.lang.Math).min(100, carbohydratesPercentage)} + '%'">
+                            </div>
+                        </div>
+
+                        <small th:if="${!carbohydratesExceeded}" class="remaining-text">
+                            Te faltan
+                            <strong th:text="${carbohydratesRemaining}">0</strong> g
+                        </small>
+
+                        <small th:if="${carbohydratesExceeded}" class="exceeded-text">
+                            Te excediste por
+                            <strong th:text="${carbohydratesOverAmount}">0</strong> g
+                        </small>
                     </div>
                 </div>
 
+
+                <!-- GRASAS -->
                 <div class="meals-summary-card fats-card">
                     <div class="summary-icon">
                         <i class="fas fa-droplet"></i>
                     </div>
+
                     <div>
                         <span>GRASAS</span>
                         <h3 th:text="${totalFats}">0</h3>
-                        <small>gramos</small>
+
+                        <small>
+                            de <strong th:text="${fatsTarget}">0</strong> g
+                        </small>
+
+                        <div class="summary-progress">
+                            <div class="summary-progress-fill"
+                                th:style="'width:' + ${T(java.lang.Math).min(100, fatsPercentage)} + '%'">
+                            </div>
+                        </div>
+
+                        <small th:if="${!fatsExceeded}" class="remaining-text">
+                            Te faltan
+                            <strong th:text="${fatsRemaining}">0</strong> g
+                        </small>
+
+                        <small th:if="${fatsExceeded}" class="exceeded-text">
+                            Te excediste por
+                            <strong th:text="${fatsOverAmount}">0</strong> g
+                        </small>
                     </div>
                 </div>
 
             </div>
+
+
+            <!-- PERFIL NO CONFIGURADO -->
+            <div th:unless="${dailyNeeds.available}" class="meals-empty">
+                <i class="fas fa-circle-info"></i>
+
+                <h3>Configura tus objetivos diarios</h3>
+
+                <p th:text="${dailyNeeds.message}">
+                    Completa tu perfil nutricional.
+                </p>
+
+                <a th:href="@{/account}" class="fc-button">
+                    COMPLETAR MI PERFIL
+                </a>
+            </div>
+
+
+
         </section>
 
         <!-- REGISTRAR COMIDA -->
@@ -342,12 +457,9 @@
 
     <!-- PIE DE PÁGINA -->
     <footer class="fc-footer">
-        <h2>NUTRI<span>TRACK</span></h2>
+        <h2>NEXT<span>FIT</span></h2>
         <p> · Logra tus metas · </p>
-        <small>
-            CONTACTO: viviana.kitty.nvtr@gmail.com
-            © 2026 NutriTrack. Todos los derechos reservados.
-        </small>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NEXFIT. Todos los derechos reservados.</small>
     </footer>
 
 </body>

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090909">
 
-    <title>NutriTrack | Registrar alimento</title>
+    <title>NEXFIT | Registrar alimento</title>
 
     <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
     <!-- NAVEGACIÓN -->
     <nav class="fc-nav">
         <a th:href="@{/}" class="fc-logo">
-            NUTRI<span>TRACK</span>
+            NEX<span>FIT</span>
         </a>
 
         <div class="fc-links">
@@ -37,6 +37,13 @@
             <a th:href="@{/foods}">ALIMENTOS</a>
             <a th:href="@{/about}">NOSOTROS</a>
             <a th:href="@{/contacto}">CONTACTO</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="account-nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    SALIR
+                </button>
+            </form>
         </div>
     </nav>
 
@@ -227,12 +234,9 @@
 
     <!-- PIE DE PÁGINA -->
     <footer class="fc-footer">
-        <h2>NUTRI<span>TRACK</span></h2>
+        <h2>NEXT<span>FIT</span></h2>
         <p> · Logra tus metas · </p>
-        <small>
-            CONTACTO: viviana.kitty.nvtr@gmail.com
-            © 2026 NutriTrack. Todos los derechos reservados.
-        </small>
+        <small>CONTACTO: viviana.kitty.nvtr@gmail.com© 2026 NEXFIT. Todos los derechos reservados.</small>
     </footer>
 
 </body>

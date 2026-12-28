@@ -266,3 +266,222 @@
         padding: 18px;
     }
 }
+
+
+
+/* =====================================
+   OBJETIVOS NUTRICIONALES DIARIOS
+===================================== */
+
+.daily-needs {
+    max-width: 1250px;
+    margin: 0 auto 75px;
+    padding: 35px;
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 12px;
+}
+
+.daily-needs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.daily-needs-header h2 {
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    margin: 7px 0;
+}
+
+.daily-needs-header h2 span {
+    color: #e50914;
+}
+
+.daily-needs-header p {
+    color: #999;
+    font-size: 13px;
+}
+
+.needs-edit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 16px;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    color: #ddd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    transition: .2s;
+}
+
+.needs-edit-link:hover {
+    border-color: #e50914;
+    color: #ff3038;
+}
+
+/* GRID */
+
+.daily-needs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* TARJETAS */
+
+.needs-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 22px 17px;
+    background: #0c0c0c;
+    border: 1px solid #303030;
+    border-radius: 9px;
+    transition: transform .2s, border-color .2s;
+}
+
+.needs-card:hover {
+    transform: translateY(-4px);
+    border-color: #555;
+}
+
+.needs-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    background: rgba(229, 9, 20, .12);
+    color: #ff3944;
+    font-size: 18px;
+}
+
+.needs-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.needs-card-info span {
+    color: #999;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    margin-bottom: 7px;
+}
+
+.needs-card-info strong {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 29px;
+    line-height: 1.1;
+}
+
+.needs-card-info small {
+    color: #777;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* ACENTOS */
+
+.needs-calories {
+    border-top: 3px solid #e50914;
+}
+
+.needs-protein {
+    border-top: 3px solid #ff4650;
+}
+
+.needs-carbs {
+    border-top: 3px solid #e5a52e;
+}
+
+.needs-fats {
+    border-top: 3px solid #319b78;
+}
+
+.needs-carbs .needs-card-icon {
+    color: #e5a52e;
+    background: rgba(229, 165, 46, .12);
+}
+
+.needs-fats .needs-card-icon {
+    color: #48bd94;
+    background: rgba(49, 155, 120, .12);
+}
+
+/* AVISO */
+
+.needs-disclaimer {
+    margin-top: 20px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.needs-disclaimer i {
+    color: #e50914;
+    margin-right: 6px;
+}
+
+/* PERFIL INCOMPLETO */
+
+.needs-empty {
+    padding: 30px;
+    background: #0c0c0c;
+    border: 1px dashed #444;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.needs-empty > i {
+    color: #e50914;
+    font-size: 28px;
+    margin-bottom: 13px;
+}
+
+.needs-empty p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 950px) {
+    .daily-needs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .daily-needs {
+        margin: 0 15px 50px;
+        padding: 22px 16px;
+    }
+
+    .daily-needs-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .daily-needs-header h2 {
+        font-size: 26px;
+    }
+
+    .daily-needs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .needs-card {
+        padding: 19px;
+    }
+}
