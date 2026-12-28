@@ -1,19 +1,221 @@
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre NEXTFIT | Nutrición inteligente</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="icon" type="image/x-icon" href="images/icono.ico">
-    
-    <title>Acerca de NutriTrack</title>
+    <link rel="stylesheet" th:href="@{/css/about.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 <body>
 
-    <h1>Acerca de NutriTrack</h1>
+<nav class="fc-nav">
+    <a th:href="@{/}" class="fc-logo">NEXT<span>FIT</span></a>
+    <div class="fc-links">
+        <a th:href="@{/}">INICIO</a>
+        <a th:href="@{/account}">MI CUENTA</a>
+        <a th:href="@{/about}" class="active">NOSOTROS</a>
+        <a th:href="@{/contact}">CONTACTO</a>
+    </div>
+</nav>
 
-    <p>Aplicación de seguimiento nutricional.</p>
+<header class="about-hero">
+    <div class="about-hero-content">
+        <span class="about-eyebrow">MÁS QUE CONTAR CALORÍAS</span>
+        <h1>CONOCE <span>NEXTFIT.</span></h1>
+        <p>
+            Tu alimentación, tus objetivos y tu progreso.
+            Todo en un solo lugar. Una herramienta para entender
+            mejor lo que comes y tomar decisiones más conscientes.
+        </p>
+        <a th:href="@{/account}" class="fc-button">EMPEZAR AHORA <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="about-hero-mark">NF</div>
+</header>
 
-    <a th:href="@{/}">HOME</a>
+<main>
+    <section class="about-intro">
+        <div class="about-section-label">01 / NUESTRA IDEA</div>
+        <div class="about-intro-grid">
+            <h2>EL CAMBIO<br>EMPIEZA CON<br><span>INFORMACIÓN.</span></h2>
+            <div>
+                <p>
+                    NEXTFIT nace con una idea sencilla: hacer que el seguimiento
+                    nutricional sea más claro, práctico y accesible.
+                </p>
+                <p>
+                    No se trata de perseguir números sin sentido. Se trata de
+                    conocer tus necesidades, registrar tu alimentación y observar
+                    cómo tus hábitos se relacionan con tus objetivos.
+                </p>
+                <p>
+                    Porque cada progreso comienza con pequeñas decisiones
+                    tomadas con información.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-how">
+        <div class="about-section-label">02 / CÓMO FUNCIONA</div>
+        <div class="about-heading">
+            <h2>CUATRO PASOS.<br><span>UN OBJETIVO.</span></h2>
+            <p>Una experiencia sencilla para organizar tu alimentación día a día.</p>
+        </div>
+
+        <div class="about-steps">
+            <article class="about-step">
+                <span class="step-number">01</span>
+                <i class="fas fa-user-gear"></i>
+                <h3>CONFIGURA TU PERFIL</h3>
+                <p>
+                    Introduce tu edad, sexo, peso, altura, nivel de actividad
+                    y objetivo. Estos datos permiten estimar tus necesidades
+                    nutricionales diarias.
+                </p>
+            </article>
+
+            <article class="about-step">
+                <span class="step-number">02</span>
+                <i class="fas fa-calculator"></i>
+                <h3>CONOCE TUS OBJETIVOS</h3>
+                <p>
+                    NEXTFIT utiliza la ecuación Mifflin-St Jeor y factores
+                    de actividad para estimar tus calorías y distribuir
+                    tus macronutrientes.
+                </p>
+            </article>
+
+            <article class="about-step">
+                <span class="step-number">03</span>
+                <i class="fas fa-carrot"></i>
+                <h3>REGISTRA TUS ALIMENTOS</h3>
+                <p>
+                    Organiza tu lista de alimentos y registra tus comidas
+                    para mantener un seguimiento de lo que consumes.
+                </p>
+            </article>
+
+            <article class="about-step">
+                <span class="step-number">04</span>
+                <i class="fas fa-chart-line"></i>
+                <h3>REVISA TU PROGRESO</h3>
+                <p>
+                    Compara tus calorías, proteínas, carbohidratos y grasas
+                    consumidas con los objetivos diarios estimados.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-calculation">
+        <div class="about-calculation-text">
+            <div class="about-section-label">03 / LA CIENCIA DETRÁS</div>
+            <h2>DATOS QUE TE<br>AYUDAN A <span>DECIDIR.</span></h2>
+            <p>
+                Para estimar el gasto energético, NEXTFIT utiliza la ecuación
+                de Mifflin-St Jeor, que calcula la tasa metabólica basal a partir
+                de variables personales.
+            </p>
+            <p>
+                Después se aplica un factor de actividad física y se ajusta
+                la estimación según el objetivo seleccionado. Los macronutrientes
+                se distribuyen mediante criterios de cálculo configurados en
+                la aplicación.
+            </p>
+        </div>
+
+        <div class="about-macro-panel">
+            <div class="macro-panel-top">
+                <span>RESUMEN NUTRICIONAL</span>
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <div class="macro-line">
+                <span>CALORÍAS</span>
+                <strong>ENERGÍA</strong>
+            </div>
+            <div class="macro-line">
+                <span>PROTEÍNAS</span>
+                <strong>RECUPERACIÓN Y TEJIDOS</strong>
+            </div>
+            <div class="macro-line">
+                <span>CARBOHIDRATOS</span>
+                <strong>FUENTE DE ENERGÍA</strong>
+            </div>
+            <div class="macro-line">
+                <span>GRASAS</span>
+                <strong>FUNCIONES DEL ORGANISMO</strong>
+            </div>
+            <p class="macro-note">
+                Las cantidades son estimaciones orientativas, no una
+                prescripción nutricional individual.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-values">
+        <div class="about-section-label">04 / LO QUE NOS MUEVE</div>
+        <h2>MENOS COMPLICACIONES.<br><span>MÁS CONSCIENCIA.</span></h2>
+
+        <div class="about-values-grid">
+            <div>
+                <i class="fas fa-bullseye"></i>
+                <h3>CLARIDAD</h3>
+                <p>Información organizada para comprender mejor tus hábitos.</p>
+            </div>
+            <div>
+                <i class="fas fa-sliders"></i>
+                <h3>PERSONALIZACIÓN</h3>
+                <p>Objetivos estimados a partir de los datos de tu perfil.</p>
+            </div>
+            <div>
+                <i class="fas fa-calendar-check"></i>
+                <h3>CONSTANCIA</h3>
+                <p>Un registro diario que te ayuda a mantener el seguimiento.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-disclaimer">
+        <i class="fas fa-circle-info"></i>
+        <div>
+            <h3>UNA HERRAMIENTA DE ORIENTACIÓN</h3>
+            <p>
+                NEXTFIT ofrece estimaciones y herramientas de seguimiento
+                nutricional con fines informativos y educativos. No sustituye
+                la evaluación, el diagnóstico ni las recomendaciones de un
+                profesional de nutrición o salud.
+            </p>
+            <p>
+                Las necesidades individuales pueden variar según múltiples
+                factores personales y condiciones de salud.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <span>EL SIGUIENTE PASO ES TUYO</span>
+        <h2>EMPIEZA A CONOCER<br><span>TUS HÁBITOS.</span></h2>
+        <a th:href="@{/account}" class="fc-button">IR A MI CUENTA <i class="fas fa-arrow-right"></i></a>
+    </section>
+</main>
+
+<footer class="fc-footer">
+    <a th:href="@{/}" class="fc-logo">NEXT<span>FIT</span></a>
+    <p>Construye hábitos. Conoce tu progreso.</p>
+    <div>
+        <a th:href="@{/about}">Nosotros</a>
+        <a th:href="@{/contact}">Contacto</a>
+    </div>
+    <small>© 2026 NEXTFIT. Todos los derechos reservados.</small>
+</footer>
 
 </body>
 </html>

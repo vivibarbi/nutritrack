@@ -1,18 +1,178 @@
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | NEXTFIT</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="icon" type="image/x-icon" href="images/icono.ico">
-
-    <title>Contacto de NutriTrack</title>
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link rel="icon" type="image/x-icon" th:href="@{/images/icono.ico}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-    <h1>Contacto de NutriTrack</h1>
+<nav class="fc-nav">
+    <a th:href="@{/}" class="fc-logo">NEXT<span>FIT</span></a>
+    <div class="fc-links">
+        <a th:href="@{/}">INICIO</a>
+        <a th:href="@{/account}">MI CUENTA</a>
+        <a th:href="@{/about}">NOSOTROS</a>
+        <a th:href="@{/contact}" class="active">CONTACTO</a>
+    </div>
+</nav>
 
-    <p>..</p>
-    <a th:href="@{/}">HOME</a>
+<header class="contact-hero">
+    <div>
+        <span class="contact-eyebrow">ESTAMOS PARA ESCUCHARTE</span>
+        <h1>HABLEMOS<span>.</span></h1>
+        <p>
+            ¿Tienes una pregunta, una idea o encontraste algo que podemos mejorar?
+            Nos interesa conocer tu experiencia con NEXTFIT.
+        </p>
+    </div>
+    <div class="contact-hero-icon">
+        <i class="fas fa-paper-plane"></i>
+    </div>
+</header>
+
+<main class="contact-main">
+
+    <section class="contact-info">
+        <span class="about-section-label">CONTACTO / NEXTFIT</span>
+        <h2>TU OPINIÓN<br><span>CUENTA.</span></h2>
+        <p>
+            NEXTFIT busca hacer que el seguimiento nutricional sea más sencillo.
+            Tus comentarios, dudas y sugerencias nos ayudan a seguir mejorando.
+        </p>
+
+        <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-comments"></i></div>
+            <div>
+                <h3>CONSULTAS</h3>
+                <p>Preguntas sobre el funcionamiento de la plataforma.</p>
+            </div>
+        </div>
+
+        <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-lightbulb"></i></div>
+            <div>
+                <h3>SUGERENCIAS</h3>
+                <p>Cuéntanos qué funciones te gustaría encontrar.</p>
+            </div>
+        </div>
+
+        <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-bug"></i></div>
+            <div>
+                <h3>REPORTAR UN PROBLEMA</h3>
+                <p>Ayúdanos a identificar errores o aspectos que debamos corregir.</p>
+            </div>
+        </div>
+
+        <div class="contact-side-note">
+            <span>UNA IDEA PUEDE HACER LA DIFERENCIA.</span>
+            <i class="fas fa-arrow-right"></i>
+        </div>
+    </section>
+
+    <section class="contact-form-section">
+        <div class="contact-form-heading">
+            <span>ENVÍANOS UN MENSAJE</span>
+            <h2>¿EN QUÉ PODEMOS<br>AYUDARTE?</h2>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <div class="contact-field">
+                <label for="name">TU NOMBRE</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Escribe tu nombre" required>
+            </div>
+
+            <div class="contact-field">
+                <label for="email">TU CORREO</label>
+                <input type="email" id="email" name="email"
+                       placeholder="nombre@correo.com" required>
+            </div>
+
+            <div class="contact-field">
+                <label for="subject">ASUNTO</label>
+                <select id="subject" name="subject" required>
+                    <option value="" disabled selected>Selecciona un asunto</option>
+                    <option value="Consulta">Consulta general</option>
+                    <option value="Sugerencia">Sugerencia</option>
+                    <option value="Problema">Reportar un problema</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="contact-field">
+                <label for="message">TU MENSAJE</label>
+                <textarea id="message" name="message" rows="6"
+                          placeholder="Cuéntanos cómo podemos ayudarte..."
+                          required></textarea>
+            </div>
+
+            <button type="button" class="fc-button" id="contactSubmit">
+                PREPARAR MENSAJE <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <p class="contact-form-note">
+                Completa los campos para preparar tu mensaje.
+            </p>
+        </form>
+    </section>
+
+</main>
+
+<section class="contact-bottom">
+    <div>
+        <span>SEGUIMOS CONSTRUYENDO</span>
+        <h2>MEJORES HÁBITOS.<br><span>MEJORES HERRAMIENTAS.</span></h2>
+    </div>
+    <a th:href="@{/about}" class="contact-about-link">
+        CONOCE NEXTFIT <i class="fas fa-arrow-right"></i>
+    </a>
+</section>
+
+<footer class="fc-footer">
+    <a th:href="@{/}" class="fc-logo">NEXT<span>FIT</span></a>
+    <p>Construye hábitos. Conoce tu progreso.</p>
+    <div>
+        <a th:href="@{/about}">Nosotros</a>
+        <a th:href="@{/contact}">Contacto</a>
+    </div>
+    <small>© 2026 NEXTFIT. Todos los derechos reservados.</small>
+</footer>
+
+<script>
+    document.getElementById("contactSubmit").addEventListener("click", function () {
+        const form = document.getElementById("contactForm");
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
+
+        const body =
+            "Nombre: " + name + "\n" +
+            "Correo: " + email + "\n\n" +
+            message;
+
+        const mailto =
+            "mailto:viviana.kitty.nvtr@gmail.com" +
+            "?subject=" + encodeURIComponent("NEXTFIT - " + subject) +
+            "&body=" + encodeURIComponent(body);
+
+        window.location.href = mailto;
+    });
+</script>
 
 </body>
 </html>
