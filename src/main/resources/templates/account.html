@@ -56,9 +56,12 @@
 
         <div class="fc-hero-content">
 
-            <span class="fc-tag">TU ESPACIO PERSONAL</span>
+            <span class="fc-tag">TU PROGRESO COMIENZA AQUÍ</span>
             <h1>BIENVENIDO A<br><span>NEXFIT</span> </h1>
-            <p>Administra tu información y consulta tus objetivos fitnes.</p>
+            <p>
+                Hola,<strong th:text="${user.name()}">Usuario</strong>.
+                Nos alegra tenerte de vuelta. Sigue trabajando para alcanzar tus objetivos.
+            </p>
 
             <a href="#mi-perfil" class="fc-button">
                 VER MI PERFIL
@@ -254,8 +257,8 @@
                         Registra tu peso diariamente y consulta
                         tu evolución física mediante gráficos.
                     </p>
-                    <a href="/progreso.html" class="fc-button">
-                        VER MI PROGRESO
+                    <a th:href="@{/mipeso}" class="fc-button">
+                        MI CONTROL DE PESO 
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>

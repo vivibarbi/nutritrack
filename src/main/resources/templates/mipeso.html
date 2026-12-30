@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi peso | NEXTFIT</title>
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/mipeso.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fc-nav">
+        <a th:href="@{/}" class="fc-logo">NEX<span>FIT</span></a>
+
+        <div class="fc-links">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/account}">Mi cuenta</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="account-nav-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    SALIR
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- PORTADA -->
+    <header class="fc-hero foods-hero">
+        <img th:src="@{/images/cardio.jpg}" alt="Nutrición y estilo de vida saludable" class="fc-hero-image">
+
+        <div class="fc-hero-overlay"></div>
+
+        <div class="fc-hero-content">
+            <span class="fc-tag">CONTROLA TU PESO</span>
+
+            <h1>NEX <span>FIT</span></h1>
+
+            <p>
+                Hola,
+                <strong th:text="${user.name()}">Usuario</strong>.
+                Registra tu peso y observa tu evolución a lo largo del tiempo.
+                Cada pequeño avance cuenta.
+            </p>
+
+            <a href="#registroPeso" class="fc-button">
+                REGISTRAR PESO DIARIO
+                <i class="fas fa-plus"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="progreso-container">
+
+
+        <!-- REGISTRO DE PESO -->
+        <section class="progreso-card" id="registroPeso">
+
+            <div class="progreso-card-header">
+
+                <div>
+                    <span class="progreso-tag">REGISTRO DIARIO</span>
+                    <h2>Registrar mi peso</h2>
+                    <p>Puedes registrar un peso por día. Tu historial se guardará en tu cuenta. </p>
+                </div>
+            
+            <div class="progreso-fecha">
+                <i class="far fa-calendar-alt"></i>
+                <span id="fechaActual">Cargando fecha...</span>
+            </div>
+
+                <div class="progreso-icon">
+                    <i class="fas fa-weight-scale"></i>
+                </div>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form id="formularioPeso">
+
+                <div class="peso-form-group">
+
+                    <label for="peso">¿Cuánto pesas hoy?</label>
+
+                    <div class="peso-input-wrapper">
+
+                        <input type="number" id="peso" name="peso" placeholder="Ej. 70.50" min="0.01" max="1000" step="0.01" required>
+                        <span>KG</span>
+
+                    </div>
+
+                    <small> Introduce tu peso en kilogramos</small>
+
+                </div>
+
+                <button type="submit" class="fc-button" id="btnRegistrarPeso">
+                    <i class="fas fa-save"></i>
+                    REGISTRAR PESO
+                </button>
+
+                <p id="mensajePeso" class="peso-mensaje" aria-live="polite"></p>
+
+            </form>
+
+
+            <!-- MENSAJE SI YA REGISTRÓ HOY -->
+            <div id="pesoRegistradoHoy" class="peso-registrado-hoy" hidden>
+
+                <i class="fas fa-check-circle"></i>
+
+                <div>
+                    <strong>¡Ya registraste tu peso hoy!</strong>
+                    <p>
+                        Podrás volver a registrar tu peso mañana.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GRÁFICO -->
+        <section class="progreso-card">
+
+            <div class="progreso-card-header">
+
+                <div>
+                    <span class="progreso-tag">EVOLUCIÓN</span>
+                    <h2>Mi progreso de peso</h2>
+                    <p>
+                        Consulta cómo ha cambiado tu peso con tus registros.
+                    </p>
+                </div>
+
+                <div class="progreso-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+
+            </div>
+
+            <div class="progreso-chart-container">
+                <canvas id="graficoPeso"></canvas>
+            </div>
+
+            <p id="mensajeGrafico" class="peso-mensaje"></p>
+
+        </section>
+
+
+        <!-- HISTORIAL -->
+        <section class="progreso-card">
+
+            <div class="progreso-card-header">
+
+                <div>
+                    <span class="progreso-tag">HISTORIAL</span>
+                    <h2>Mis registros</h2>
+                    <p>
+                        Aquí puedes consultar los pesos que has registrado.
+                    </p>
+                </div>
+
+                <div class="progreso-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+
+            </div>
+
+
+            <div class="peso-tabla-container">
+
+                <table class="peso-tabla">
+
+                    <thead>
+                        <tr>
+                            <th>FECHA</th>
+                            <th>PESO REGISTRADO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historialPeso">
+
+                        <tr>
+                            <td colspan="2">
+                                Cargando historial...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONSEJO -->
+        <section class="progreso-consejo">
+
+            <div class="progreso-consejo-icon">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+
+            <div>
+                <h3>Recuerda</h3>
+                <p>
+                    El peso corporal puede variar de un día a otro por
+                    diferentes factores. Observa tu evolución a lo largo
+                    del tiempo y no te enfoques únicamente en un registro.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="fc-footer">
+
+        <div class="fc-logo">
+            NEXT<span>FIT</span>
+        </div>
+
+        <p>
+            Construye hábitos. Mide tu progreso. Alcanza tus objetivos.
+        </p>
+
+        <p class="footer-copy">
+            © 2026 NEXTFIT. Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/mipeso.js}"></script>
+
+</body>
+</html>
