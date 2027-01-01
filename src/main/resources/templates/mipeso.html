@@ -32,6 +32,9 @@
         <div class="fc-links">
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/account}">Mi cuenta</a>
+            <a href="#registroPeso">PESO</a>
+            <a href="#progreso">PROGRESO</a>
+            <a href="#historial">HISTORIAL</a>
 
             <form th:action="@{/logout}" method="post">
                 <button type="submit" class="account-nav-logout">
@@ -53,8 +56,7 @@
 
             <h1>NEX <span>FIT</span></h1>
 
-            <p>
-                Hola,
+            <p>Hola,
                 <strong th:text="${user.name()}">Usuario</strong>.
                 Registra tu peso y observa tu evolución a lo largo del tiempo.
                 Cada pequeño avance cuenta.
@@ -69,7 +71,6 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="progreso-container">
-
 
         <!-- REGISTRO DE PESO -->
         <section class="progreso-card" id="registroPeso">
@@ -93,21 +94,15 @@
 
             </div>
 
-
             <!-- FORMULARIO -->
             <form id="formularioPeso">
 
                 <div class="peso-form-group">
-
                     <label for="peso">¿Cuánto pesas hoy?</label>
-
                     <div class="peso-input-wrapper">
-
                         <input type="number" id="peso" name="peso" placeholder="Ej. 70.50" min="0.01" max="1000" step="0.01" required>
                         <span>KG</span>
-
                     </div>
-
                     <small> Introduce tu peso en kilogramos</small>
 
                 </div>
@@ -116,7 +111,6 @@
                     <i class="fas fa-save"></i>
                     REGISTRAR PESO
                 </button>
-
                 <p id="mensajePeso" class="peso-mensaje" aria-live="polite"></p>
 
             </form>
@@ -126,30 +120,23 @@
             <div id="pesoRegistradoHoy" class="peso-registrado-hoy" hidden>
 
                 <i class="fas fa-check-circle"></i>
-
                 <div>
                     <strong>¡Ya registraste tu peso hoy!</strong>
-                    <p>
-                        Podrás volver a registrar tu peso mañana.
-                    </p>
+                    <p>Podrás volver a registrar tu peso mañana.</p>
                 </div>
-
             </div>
-
         </section>
 
 
         <!-- GRÁFICO -->
-        <section class="progreso-card">
+        <section class="progreso-card" id="progreso">
 
             <div class="progreso-card-header">
 
                 <div>
                     <span class="progreso-tag">EVOLUCIÓN</span>
                     <h2>Mi progreso de peso</h2>
-                    <p>
-                        Consulta cómo ha cambiado tu peso con tus registros.
-                    </p>
+                    <p>Consulta cómo ha cambiado tu peso con tus registros.</p>
                 </div>
 
                 <div class="progreso-icon">
@@ -166,18 +153,15 @@
 
         </section>
 
-
         <!-- HISTORIAL -->
-        <section class="progreso-card">
+        <section class="progreso-card" id="historial">
 
             <div class="progreso-card-header">
 
                 <div>
                     <span class="progreso-tag">HISTORIAL</span>
                     <h2>Mis registros</h2>
-                    <p>
-                        Aquí puedes consultar los pesos que has registrado.
-                    </p>
+                    <p>Aquí puedes consultar los pesos que has registrado.</p>
                 </div>
 
                 <div class="progreso-icon">
